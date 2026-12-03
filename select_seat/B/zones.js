@@ -29,23 +29,23 @@
   function zonePalette(row,column){
     const colored=(row+column)%2===0,hue=[190,245,95,45,350][column%5];
     return colored ? {
-      // 진한 칸
+      // 진한 칸 (0.43 배경 위에서 붕 뜨지 않고 차분하게 읽히는 밝기)
       colored,
       fill:`oklch(0.34 0.055 ${hue})`,
       edge:`oklch(0.60 0.065 ${hue} / .9)`,
       seatFill:`oklch(0.43 0.065 ${hue})`,
       accent:`oklch(0.76 0.10 ${hue})`,
       miniFill:`oklch(0.76 0.10 ${hue})`,
-      label:`oklch(0.95 0.025 ${hue})` // Bright text in colored zones.
+      label:`oklch(0.70 0.03 ${hue})`
     } : {
-      // 옅은 칸
+      // 옅은 칸 (0.30 배경 위로 살짝만 드러나는 어둡고 탁한 톤)
       colored,
       fill:`oklch(0.28 0.025 ${hue})`,
       edge:`oklch(0.45 0.03 ${hue} / .5)`,
       seatFill:`oklch(0.30 0.03 ${hue})`,
       accent:'transparent',
       miniFill:`oklch(0.72 0.04 ${hue})`,
-      label:`oklch(0.68 0.01 ${hue})` // Muted text in darker/quiet zones.
+      label:`oklch(0.50 0.015 ${hue})`
     };
   }
   if(typeof module!=='undefined')module.exports={partitions,buildZones,zonePalette};
