@@ -1,0 +1,68 @@
+// Local simulation only: no Megabox booking/payment requests.
+const $=id=>document.getElementById(id), wrap=$('seat_wrap'), mini=document.querySelector('.seat-mini-view'), guide=$('mini_guide_line');
+const buttons=[...wrap.querySelectorAll('button.seat-condition')], dots=[...mini.querySelectorAll('[seatuniqno]')];
+const selected=new Set(), groups=new Map(), labels=['성인','청소년','경로','우대'];
+const rates=[15000,12000,7000,7000]; // Example rates. Adult matches supplied 30,000 / 2 screenshot.
+let counts=[2,0,0,0],draft=[...counts],hideTimer;
+const total=()=>counts.reduce((a,b)=>a+b,0), draftTotal=()=>draft.reduce((a,b)=>a+b,0);
+const seatName=b=>b.getAttribute('rownm')+b.getAttribute('seatno');
+function showMini(){
+ guide.style.left=Math.max(0,Math.min(wrap.scrollLeft/3,mini.clientWidth-guide.offsetWidth))+'px';
+ guide.style.top=Math.max(0,Math.min(wrap.scrollTop/3,mini.clientHeight-guide.offsetHeight))+'px';
+ mini.classList.remove('display-none');clearTimeout(hideTimer);hideTimer=setTimeout(()=>mini.classList.add('display-none'),700);
+}
+function partner(b){
+ const seq=Number(b.getAttribute('seatchoigrpseq')),step=b.getAttribute('nextord')==='P'?-1:1;
+ const n=buttons.find(n=>n!==b&&n.getAttribute('rownm')===b.getAttribute('rownm')&&n.getAttribute('seatchoigrpno')===b.getAttribute('seatchoigrpno')&&Number(n.getAttribute('seatchoigrpseq'))===seq+step);
+ if(!n||n.disabled||selected.has(n))return null;
+ const x=b=>Number((b.getAttribute('style').match(/left:\s*([\d.]+)/)||[])[1]);
+ return Math.abs(x(n)-x(b))<=35?n:null; // Do not cross an aisle.
+}
+buttons.forEach(b=>{
+ b.classList.remove('choice','view','impossible','on');
+ b.disabled=b.classList.contains('finish')||b.getAttribute('seatclasscd')==='DISABLED_CLS';b.setAttribute('aria-label',seatName(b));
+ b.addEventListener('click',()=>{
+  if(selected.has(b)){(groups.get(b)||[b]).forEach(n=>{selected.delete(n);groups.delete(n);});}
+  else{
+   if(!total()){window.alert('관람인원을 선택해주세요.');openPeople();return;}
+   if(selected.size===total()){window.alert('좌석 선택이 완료되었습니다.');return;}
+   const batch=[b];
+   if(total()-selected.size>=2){const n=partner(b);if(!n){window.alert('연속된 두 좌석을 선택해주세요.');return;}batch.push(n);}
+   batch.forEach(n=>{selected.add(n);groups.set(n,batch);});
+  }
+  render();showMini();
+ });
+});
+function render(){
+ buttons.forEach(b=>{b.classList.toggle('local-selected',selected.has(b));b.setAttribute('aria-pressed',String(selected.has(b)));});
+ const ids=new Set([...selected].map(b=>b.getAttribute('seatuniqno')));
+ dots.forEach(d=>d.classList.toggle('local-selected',ids.has(d.getAttribute('seatuniqno'))));
+ $('people').textContent=total()?counts.map((n,i)=>n?labels[i]+n:'').filter(Boolean).join(' · '):'관람 인원을 선택해주세요.';
+ $('selection').textContent=[...selected].map(seatName).join(', ');
+ const ready=total()>0&&selected.size===total();
+ $('price').textContent=(ready?counts.reduce((sum,n,i)=>sum+n*rates[i],0):0).toLocaleString('ko-KR')+'원';$('complete').disabled=!ready;
+}
+function renderDraft(){
+ labels.forEach((_,i)=>{$('count'+i).textContent=draft[i];$('minus'+i).disabled=draft[i]===0;$('plus'+i).disabled=draftTotal()>=8;});
+ $('draftSummary').textContent=draftTotal()?draft.map((n,i)=>n?labels[i]+n:'').filter(Boolean).join(' · '):'관람 인원을 선택해주세요.';
+ $('applyPeople').textContent=draftTotal()?`인원변경 완료 (총 ${draftTotal()}명)`:'인원변경 완료';$('applyPeople').disabled=!draftTotal();
+}
+function openPeople(){draft=[...counts];renderDraft();mini.classList.add('display-none');$('peopleDialog').showModal();}
+labels.forEach((_,i)=>{$('minus'+i).onclick=()=>{if(draft[i]>0)draft[i]--;renderDraft();};$('plus'+i).onclick=()=>{if(draftTotal()<8)draft[i]++;renderDraft();};});
+$('changePeople').onclick=openPeople;$('cancelPeople').onclick=()=>$('peopleDialog').close();
+$('applyPeople').onclick=()=>{if(!draftTotal())return;counts=[...draft];selected.clear();groups.clear();render();$('peopleDialog').close();};
+function resetAll(){
+ if(!window.confirm('선택한 좌석이 초기화됩니다. 좌석을 새로고침하시겠습니까?'))return;
+ selected.clear();groups.clear();counts=[0,0,0,0];draft=[...counts];render();renderDraft();$('notice').textContent='';
+ window.alert('관람인원을 선택해주세요.');if(!$('peopleDialog').open)openPeople();
+}
+$('reset').onclick=resetAll;$('resetPeople').onclick=resetAll;wrap.addEventListener('scroll',showMini,{passive:true});
+$('complete').onclick=()=>{$('notice').textContent='과제용 화면입니다. 실제 결제는 진행되지 않습니다.';};
+function layout(){
+ const h=document.querySelector('.demo-footer').getBoundingClientRect().height;
+ document.documentElement.style.setProperty('--footer-height',h+'px');
+ guide.style.height=Math.min(mini.clientHeight,wrap.clientHeight/3)+'px';
+}
+window.addEventListener('resize',layout);
+if(window.ResizeObserver)new ResizeObserver(layout).observe(document.querySelector('.demo-footer'));
+render();layout();
