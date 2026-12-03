@@ -42,10 +42,10 @@
       colored,
       fill:`oklch(0.28 0.025 ${hue})`,
       edge:`oklch(0.45 0.03 ${hue} / .5)`,
-      seatFill:`oklch(0.40 0.03 ${hue})`,
+      seatFill:`oklch(0.30 0.03 ${hue})`,
       accent:'transparent',
       miniFill:`oklch(0.72 0.04 ${hue})`,
-      label:`oklch(0.80 0.015 ${hue})` // Muted text in darker/quiet zones.
+      label:`oklch(0.68 0.01 ${hue})` // Muted text in darker/quiet zones.
     };
   }
   if(typeof module!=='undefined')module.exports={partitions,buildZones,zonePalette};
