@@ -109,3 +109,6 @@ Regular 4x4 physical-cell boundaries remain. (row+column)%2 alternates colored a
 
 ## B zone label color
 zonePalette in B/zones.js now has label in each branch. Colored=oklch(0.95 0.025 hue), quiet=oklch(0.80 0.015 hue). First value changes brightness, second changes chroma. Applied only to enabled, unselected .num elements by B/zones.css, so selection purple/white and unavailable gray/white remain. Existing user-edited palette values preserved.
+
+## Latest shared adjacent-seat selection
+Prefer numeric odd/even partner. If unavailable, try the opposite physical neighbor (same row, one 34px seat pitch); never jump an aisle or unavailable/selected seat. If neither neighbor is free, select only the clicked seat and let the user continue filling remaining people. Rightmost odd can pair left with even. Single-remaining odd-number mask exempts isolated seats so a lone odd seat remains selectable. Selecting/cancelling a batch preserves independent previous batches. check-adjacent.cjs covers these cases for both A/B. No B palette changes.

@@ -20,12 +20,16 @@ function showMini(){
  if(y<=miniHeight-guideHeight)guide.style.top=y+'px';
  mini.classList.remove('display-none');clearTimeout(hideTimer);hideTimer=setTimeout(()=>mini.classList.add('display-none'),700);
 }
+const seatX=b=>Number((b.getAttribute('style').match(/left:\s*([\d.]+)/)||[])[1]);
+function freeNeighbor(b,direction){
+ return buttons.find(n=>n!==b&&n.getAttribute('rownm')===b.getAttribute('rownm')&&
+  !permanentlyUnavailable.has(n)&&!selected.has(n)&&Math.abs(seatX(n)-seatX(b)-direction*34)<1);
+}
 function partner(b){
- const seq=Number(b.getAttribute('seatchoigrpseq')),step=b.getAttribute('nextord')==='P'?-1:1;
- const n=buttons.find(n=>n!==b&&n.getAttribute('rownm')===b.getAttribute('rownm')&&n.getAttribute('seatchoigrpno')===b.getAttribute('seatchoigrpno')&&Number(n.getAttribute('seatchoigrpseq'))===seq+step);
- if(!n||n.disabled||selected.has(n))return null;
- const x=b=>Number((b.getAttribute('style').match(/left:\s*([\d.]+)/)||[])[1]);
- return Math.abs(x(n)-x(b))<=35?n:null; // Do not cross an aisle.
+ // Prefer the usual odd/even pair, then the other physical neighbor.
+ // Availability comes from booking state, not the temporary last-person parity mask.
+ const direction=Number(b.getAttribute('seatno'))%2===1?1:-1;
+ return freeNeighbor(b,direction)||freeNeighbor(b,-direction)||null;
 }
 buttons.forEach(b=>{
  b.classList.remove('choice','view','impossible','on');
@@ -37,7 +41,7 @@ buttons.forEach(b=>{
    if(!total()){window.alert('관람하실 인원을 먼저 선택해주세요.');return;}
    if(selected.size===total()){window.alert('좌석 선택이 완료되었습니다.');return;}
    const batch=[b];
-   if(total()-selected.size>=2){const n=partner(b);if(!n){window.alert('연속된 두 좌석을 선택해주세요.');return;}batch.push(n);}
+   if(total()-selected.size>=2){const n=partner(b);if(n)batch.push(n);}
    batch.forEach(n=>{selected.add(n);groups.set(n,batch);});
   }
   render();showMini();
@@ -46,7 +50,8 @@ buttons.forEach(b=>{
 function render(){
  const singleRemaining=total()-selected.size===1;
  buttons.forEach(b=>{
-  const singleBlocked=singleRemaining&&!selected.has(b)&&!permanentlyUnavailable.has(b)&&Number(b.getAttribute('seatno'))%2===1;
+  // Isolated seats may be selected singly, including an isolated odd-numbered seat.
+  const singleBlocked=singleRemaining&&!selected.has(b)&&!permanentlyUnavailable.has(b)&&Number(b.getAttribute('seatno'))%2===1&&!!partner(b);
   b.disabled=permanentlyUnavailable.has(b)||singleBlocked;
   b.classList.toggle('single-unavailable',singleBlocked);
   b.classList.toggle('local-selected',selected.has(b));b.setAttribute('aria-pressed',String(selected.has(b)));
