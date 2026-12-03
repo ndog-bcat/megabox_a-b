@@ -21,3 +21,24 @@ dialog.people-sheet::backdrop{background:#0009}.sheet-heading{display:flex;gap:1
 .stepper button:disabled{background:transparent!important;border-radius:0!important;box-shadow:none!important}
 @media(min-width:700px){body{max-width:480px;margin:0 auto}.seat-mini-view{left:max(0px,calc((100vw - 480px)/2))!important}dialog.people-sheet{max-width:480px;left:50%;right:auto;transform:translateX(-50%)}}
 @media(max-height:580px){.demo-footer{padding-top:12px}.demo-footer p{margin-bottom:8px}.summary{padding:8px 0}.study-banner{margin-bottom:8px}dialog.people-sheet .person-row{height:38px}}
+/* Match the captured .layer.seatSelectPop metrics, rather than scaling a screenshot. */
+:root{--action-purple:rgb(102,14,216)}
+body{font-family:'Spoqa Han Sans Neo',-apple-system,'Malgun Gothic',sans-serif;letter-spacing:-.5px}
+button,input,output{font-family:inherit;letter-spacing:inherit}
+dialog.people-sheet{padding:20px 18px max(8px,env(safe-area-inset-bottom));border-radius:20px 20px 0 0;font-size:14px;color:#030303}
+.people-sheet .sheet-heading{display:block;padding:0 0 7px;border-bottom:1px solid #e7e7e7}
+.people-sheet .sheet-heading>div{min-width:0;width:100%}
+.people-sheet .sheet-heading strong{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:16px;line-height:24px;font-weight:700}
+.people-sheet .sheet-heading p{margin:4px 0 0;padding-bottom:4px;font-size:12px;line-height:18px;color:#666}
+.people-sheet #cancelPeople{display:none}
+.people-sheet .people-total{height:54px;padding:12px 0;font-size:12px;line-height:30px}
+.people-sheet #resetPeople{height:30px;line-height:28px;padding:0 3px;border:1px solid #ccc;border-radius:4px;font-size:12px}
+.people-sheet .person-row{height:32px;font-size:14px;line-height:21px}
+.people-sheet .person-row+.person-row{margin-top:12px}
+.people-sheet .stepper{height:32px;border:1px solid #ccc;border-radius:4px}
+.people-sheet .stepper output{width:20px;font-size:14px;line-height:30px;color:#030303}
+.people-sheet .stepper button{width:30px;height:30px;line-height:30px;font-size:20px;font-weight:400;color:#030303}
+.people-sheet .stepper button:disabled{color:#aaa!important;background:transparent!important}
+.people-sheet .study-banner{margin:12px 0 20px;height:30px;line-height:30px}
+.people-sheet #applyPeople,#complete{height:54px;font-size:16px;font-weight:700}
+.people-sheet::backdrop{background:#000c}

@@ -21,6 +21,7 @@ for(const version of ['A','B']){
  click('G11');assert.equal(pressed().length,0);assert.equal(marked().length,0);assert(ids.complete.disabled);
  click('G12');confirmAnswer=false;ids.reset.onclick();assert.equal(pressed().length,2);
  confirmAnswer=true;ids.reset.onclick();assert.equal(pressed().length,0);assert.equal(marked().length,0);assert(ids.complete.disabled);assert(!ids.peopleDialog.open);assert(ids.applyPeople.disabled);assert.equal(ids.applyPeople.textContent,'인원변경 완료');assert.equal(alerts.length,0);assert(confirmations.at(-1).includes('좌석을 새로고침하시겠습니까?'));
+ click('G12');assert.equal(alerts.pop(),'관람하실 인원을 먼저 선택해주세요.');assert.equal(pressed().length,0);assert(!ids.peopleDialog.open);
  ids.plus0.onclick();assert(!ids.applyPeople.disabled);ids.applyPeople.onclick();click('G12');assert.equal(pressed().length,1);assert.equal(marked().length,1);assert.equal(ids.price.textContent,'15,000원');click('G12');assert.equal(pressed().length,0);
  ids.changePeople.onclick();ids.plus0.onclick();ids.plus0.onclick();ids.applyPeople.onclick();click('G12');assert.equal(pressed().length,2);click('F12');assert.equal(pressed().length,3);assert.equal(marked().length,3);click('F12');assert.equal(pressed().length,2);click('G12');assert.equal(pressed().length,0);
  ids.changePeople.onclick();ids.resetPeople.onclick();assert(ids.peopleDialog.open);assert.equal(alerts.length,0);assert(ids.applyPeople.disabled);assert.equal(ids.draftSummary.textContent,'관람 인원을 선택해주세요.');
@@ -30,7 +31,7 @@ for(const version of ['A','B']){
  // Original behavior: crossing the limit retains the previous offset, rather than snapping to a clamped edge.
  wrap.scrollLeft=900;wrap.scrollTop=900;wrap.listeners.scroll();assert.equal(ids.mini_guide_line.style.left,'30px');assert.equal(ids.mini_guide_line.style.top,'20px');
  window.addEventListener('resize',()=>{});assert.equal(ids.mini_guide_line.style.height,'57.6px');
- assert(html.includes('mobile.css?v=4'));assert(!html.includes('border: 4px solid rgb(164, 164, 164)'));
+ assert(html.includes('mobile.css?v=6'));assert(!html.includes('border: 4px solid rgb(164, 164, 164)'));
  console.log(`${version}: 210 seats; pair / single / odd counts; native alert; cancel/confirm reset; four counters; zero disabled; minimap selection and scrolling PASS`);
 }
 for(const f of ['index.html','app.js','interactions.js','app.css','mobile.css','minimap.css','original.css'])assert(fs.readFileSync(`A/${f}`).equals(fs.readFileSync(`B/${f}`)),f);

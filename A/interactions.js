@@ -32,7 +32,7 @@ buttons.forEach(b=>{
  b.addEventListener('click',()=>{
   if(selected.has(b)){(groups.get(b)||[b]).forEach(n=>{selected.delete(n);groups.delete(n);});}
   else{
-   if(!total()){window.alert('관람인원을 선택해주세요.');openPeople();return;}
+   if(!total()){window.alert('관람하실 인원을 먼저 선택해주세요.');return;}
    if(selected.size===total()){window.alert('좌석 선택이 완료되었습니다.');return;}
    const batch=[b];
    if(total()-selected.size>=2){const n=partner(b);if(!n){window.alert('연속된 두 좌석을 선택해주세요.');return;}batch.push(n);}
