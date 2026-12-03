@@ -26,12 +26,18 @@ for(const version of ['A','B']){
  ids.changePeople.onclick();ids.plus0.onclick();ids.plus0.onclick();ids.applyPeople.onclick();assert(!seat('G11').disabled);click('G12');assert.equal(pressed().length,2);assert(seat('F11').disabled);assert(!seat('F12').disabled);assert(!seat('G11').disabled);click('F12');assert.equal(pressed().length,3);assert.equal(marked().length,3);click('F12');assert.equal(pressed().length,2);assert(seat('F11').disabled);click('G12');assert.equal(pressed().length,0);assert(!seat('F11').disabled);assert(!seat('G11').disabled);
  ids.changePeople.onclick();ids.resetPeople.onclick();assert(ids.peopleDialog.open);assert.equal(alerts.length,0);assert(ids.applyPeople.disabled);assert.equal(ids.draftSummary.textContent,'관람 인원을 선택해주세요.');
  ids.plus1.onclick();ids.plus2.onclick();ids.plus3.onclick();ids.applyPeople.onclick();assert(ids.people.textContent.includes('청소년1'));assert(ids.people.textContent.includes('경로1'));assert(ids.people.textContent.includes('우대1'));
+ // No seats selected: reducing people is direct, with no confirmation.
+ ids.changePeople.onclick();const beforeReduce=confirmations.length;ids.minus1.onclick();assert.equal(ids.count1.textContent,0);assert.equal(confirmations.length,beforeReduce);assert(ids.peopleDialog.open);ids.cancelPeople.onclick();
+ // Three selected seats: decreasing any nonzero category requires confirmation.
+ ids.reset.onclick();ids.plus0.onclick();ids.plus0.onclick();ids.plus0.onclick();ids.applyPeople.onclick();click('G12');click('F12');ids.changePeople.onclick();
+ confirmAnswer=false;ids.minus0.onclick();assert.equal(pressed().length,3);assert.equal(ids.count0.textContent,3);assert(ids.peopleDialog.open);assert.equal(confirmations.at(-1),'선택하신 좌석을 모두 취소하고 다시 선택하시겠습니까?');
+ confirmAnswer=true;ids.minus0.onclick();assert.equal(pressed().length,0);assert.equal(marked().length,0);assert(ids.peopleDialog.open);assert(ids.applyPeople.disabled);assert(ids.resetPeople.disabled);assert(ids.complete.disabled);assert.equal(ids.count0.textContent,0);assert.equal(ids.count1.textContent,0);assert.equal(ids.count2.textContent,0);assert.equal(ids.count3.textContent,0);assert.equal(alerts.length,0);
  wrap.scrollLeft=90;wrap.scrollTop=60;wrap.listeners.scroll();assert(!mini.classList.contains('display-none'));assert.equal(ids.mini_guide_line.style.left,'30px');context.hide();assert(mini.classList.contains('display-none'));
  assert.equal(ids.mini_guide_line.style.width,'62.4px');assert.equal(ids.mini_guide_line.style.height,'57.6px');
  // Original behavior: crossing the limit retains the previous offset, rather than snapping to a clamped edge.
  wrap.scrollLeft=900;wrap.scrollTop=900;wrap.listeners.scroll();assert.equal(ids.mini_guide_line.style.left,'30px');assert.equal(ids.mini_guide_line.style.top,'20px');
  window.addEventListener('resize',()=>{});assert.equal(ids.mini_guide_line.style.height,'57.6px');
- assert(html.includes('mobile.css?v=7'));assert(!html.includes('border: 4px solid rgb(164, 164, 164)'));
+ assert(html.includes('mobile.css?v=8'));assert(!html.includes('border: 4px solid rgb(164, 164, 164)'));
  console.log(`${version}: 210 seats; pair / single / odd counts; native alert; cancel/confirm reset; four counters; zero disabled; minimap selection and scrolling PASS`);
 }
 for(const f of ['index.html','app.js','interactions.js','app.css','mobile.css','minimap.css','original.css'])assert(fs.readFileSync(`A/${f}`).equals(fs.readFileSync(`B/${f}`)),f);

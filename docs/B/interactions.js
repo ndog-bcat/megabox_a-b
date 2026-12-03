@@ -62,9 +62,18 @@ function renderDraft(){
  labels.forEach((_,i)=>{$('count'+i).textContent=draft[i];$('minus'+i).disabled=draft[i]===0;$('plus'+i).disabled=draftTotal()>=8;});
  $('draftSummary').textContent=draftTotal()?draft.map((n,i)=>n?labels[i]+n:'').filter(Boolean).join(' · '):'관람 인원을 선택해주세요.';
  $('applyPeople').textContent=draftTotal()?`인원변경 완료 (총 ${draftTotal()}명)`:'인원변경 완료';$('applyPeople').disabled=!draftTotal();
+ $('resetPeople').disabled=!draftTotal();
 }
 function openPeople(){draft=[...counts];renderDraft();mini.classList.add('display-none');$('peopleDialog').showModal();}
-labels.forEach((_,i)=>{$('minus'+i).onclick=()=>{if(draft[i]>0)draft[i]--;renderDraft();};$('plus'+i).onclick=()=>{if(draftTotal()<8)draft[i]++;renderDraft();};});
+function decreasePeople(i){
+ if(draft[i]<=0)return;
+ if(selected.size>0){
+  if(!window.confirm('선택하신 좌석을 모두 취소하고 다시 선택하시겠습니까?'))return;
+  selected.clear();groups.clear();counts=[0,0,0,0];draft=[...counts];
+  render();renderDraft(); // Keep the people sheet open; no additional alert.
+ }else{draft[i]--;renderDraft();}
+}
+labels.forEach((_,i)=>{$('minus'+i).onclick=()=>decreasePeople(i);$('plus'+i).onclick=()=>{if(draftTotal()<8)draft[i]++;renderDraft();};});
 $('changePeople').onclick=openPeople;$('cancelPeople').onclick=()=>$('peopleDialog').close();
 $('applyPeople').onclick=()=>{if(!draftTotal())return;counts=[...draft];selected.clear();groups.clear();render();$('peopleDialog').close();};
 function resetAll(){
