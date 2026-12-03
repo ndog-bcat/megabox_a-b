@@ -26,9 +26,11 @@ function freeNeighbor(b,direction){
   !permanentlyUnavailable.has(n)&&!selected.has(n)&&Math.abs(seatX(n)-seatX(b)-direction*34)<1);
 }
 function partner(b){
- // Prefer the usual odd/even pair, then the other physical neighbor.
- // Availability comes from booking state, not the temporary last-person parity mask.
- const direction=Number(b.getAttribute('seatno'))%2===1?1:-1;
+ // Pair from the left edge of this contiguous available block, regardless of seat number.
+ // Temporary last-person masks do not split blocks; sold/selected seats and aisles do.
+ let left=b,index=0,previous;
+ while((previous=freeNeighbor(left,-1))){left=previous;index++;}
+ const direction=index%2===0?1:-1;
  return freeNeighbor(b,direction)||freeNeighbor(b,-direction)||null;
 }
 buttons.forEach(b=>{
