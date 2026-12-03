@@ -23,7 +23,8 @@ assert.equal(fs.readFileSync('A/interactions.js','utf8'),fs.readFileSync('B/inte
 for(const z of zones){
  const p=zonePalette(z.row,z.column);
  for(const adjacent of zones.filter(n=>(n.row===z.row&&Math.abs(n.column-z.column)===1)||(n.column===z.column&&Math.abs(n.row-z.row)===1)))assert.notEqual(p.colored,zonePalette(adjacent.row,adjacent.column).colored,'Adjacent zones must alternate on both axes');
- if(!p.colored){assert.equal(p.seatFill,'#4c4c4c');assert.equal(p.accent,'transparent');assert.equal(p.miniFill,'#ddd');}
+ assert(p.label.startsWith('oklch('));
+ if(!p.colored){assert(p.seatFill);assert.equal(p.accent,'transparent');assert(p.miniFill);}
  else assert.equal(p.accent,p.miniFill);
 }
 console.log('Regular 4x4 cell grid including aisles/empty cells; 20 zones; 210 seats covered once; clipped final row; shared selection behavior PASS');

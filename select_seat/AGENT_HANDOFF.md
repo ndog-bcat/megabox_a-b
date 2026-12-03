@@ -106,3 +106,6 @@ User confirmed regular 4x4 physical cells, including aisle/empty cells, instead 
 
 ## Latest B: two-state checkerboard
 Regular 4x4 physical-cell boundaries remain. (row+column)%2 alternates colored and nearly colorless zones in both axes. Colored tiles retain the column hue, muted seat fill and bright top strip; quiet tiles use original #4c4c4c seat fill, no strip, almost transparent neutral background and neutral #ddd mini dots. The color tile strip exactly matches its miniature dot color. No front/back brightness ramp remains. Selected purple and unavailable gray take precedence. A unchanged. Deploy propagation check is delegated to user.
+
+## B zone label color
+zonePalette in B/zones.js now has label in each branch. Colored=oklch(0.95 0.025 hue), quiet=oklch(0.80 0.015 hue). First value changes brightness, second changes chroma. Applied only to enabled, unselected .num elements by B/zones.css, so selection purple/white and unavailable gray/white remain. Existing user-edited palette values preserved.

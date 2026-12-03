@@ -35,7 +35,8 @@
       edge:`oklch(0.60 0.065 ${hue} / .9)`,
       seatFill:`oklch(0.43 0.065 ${hue})`,
       accent:`oklch(0.76 0.10 ${hue})`,
-      miniFill:`oklch(0.76 0.10 ${hue})`
+      miniFill:`oklch(0.76 0.10 ${hue})`,
+      label:`oklch(0.95 0.025 ${hue})` // Bright text in colored zones.
     } : {
       // 옅은 칸
       colored,
@@ -43,7 +44,8 @@
       edge:`oklch(0.45 0.03 ${hue} / .5)`,
       seatFill:`oklch(0.40 0.03 ${hue})`,
       accent:'transparent',
-      miniFill:`oklch(0.72 0.04 ${hue})`
+      miniFill:`oklch(0.72 0.04 ${hue})`,
+      label:`oklch(0.80 0.015 ${hue})` // Muted text in darker/quiet zones.
     };
   }
   if(typeof module!=='undefined')module.exports={partitions,buildZones,zonePalette};
@@ -78,6 +80,7 @@
       s.element.style.setProperty('--zone-seat-fill',palette.seatFill);
       s.element.style.setProperty('--zone-seat-accent',palette.accent);
       s.element.style.setProperty('--zone-mini-fill',palette.miniFill);
+      s.element.style.setProperty('--zone-label-color',palette.label);
     }});
   }
   zones.forEach(zone=>{
