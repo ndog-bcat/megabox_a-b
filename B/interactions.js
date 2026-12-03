@@ -62,7 +62,7 @@ $('applyPeople').onclick=()=>{if(!draftTotal())return;counts=[...draft];selected
 function resetAll(){
  if(!window.confirm('선택한 좌석이 초기화됩니다. 좌석을 새로고침하시겠습니까?'))return;
  selected.clear();groups.clear();counts=[0,0,0,0];draft=[...counts];render();renderDraft();$('notice').textContent='';
- window.alert('관람인원을 선택해주세요.');if(!$('peopleDialog').open)openPeople();
+ // Reset stays on the current screen. Do not show a second alert or open a sheet.
 }
 $('reset').onclick=resetAll;$('resetPeople').onclick=resetAll;wrap.addEventListener('scroll',showMini,{passive:true});
 $('complete').onclick=()=>{$('notice').textContent='과제용 화면입니다. 실제 결제는 진행되지 않습니다.';};
