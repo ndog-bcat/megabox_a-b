@@ -2,7 +2,7 @@
 
 ## 사용자에게 설명할 내용
 
-**현재 A/B 차이:** A는 원본의 움직이는 전체뷰 위치 틀을 유지합니다. B는 그 틀을 숨기고 통로 기준의 고정 구역색을 좌석판·전체뷰 양쪽에 표시합니다. 아래의 공통 동작 보완은 양쪽에 적용되어 있으나, 더 이상 두 버전의 시각적 안내 방식이 같지는 않습니다. B 구역은 16석을 강제하지 않으며, 현재 관은 20개 구역입니다.
+**현재 A/B 차이:** A는 원본의 움직이는 전체뷰 위치 틀을 유지합니다. B는 그 틀을 숨기고 빈칸·통로도 포함한 고정 4×4칸 구역색을 좌석판·전체뷰 양쪽에 표시합니다. 구역은 좌석 바탕·색 띠 및 전체뷰 점에도 표시되며, 앞뒤 명도 차이와 경계선도 강화했습니다. 아래의 공통 동작은 양쪽에 적용되지만 시각적 안내 방식은 다릅니다. 현재 관은 20개 구역이며 끝의 남은 행은 잘라 표시합니다. 이전 통로 우선 분할 설명은 최신 규칙으로 대체되었습니다.
 
 메가박스 모바일 웹에서 추출한 210석 배치와 스타일을 바탕으로 A/B를 만들었습니다. 최신 요청의 보라색 쌍 선택, 단일 인원 선택, 전체뷰 마킹, 인원변경 하단 패널과 초기화 시스템창을 양쪽에 동일하게 반영했습니다. 원본 화면의 모든 예외 규칙까지 완전히 복제했다고 설명하면 안 됩니다.
 
@@ -100,3 +100,6 @@ Available seats now have a muted zone-colored fill and a 4px matching top strip.
 
 ## Minimap transparency and deployment verification preference
 Both A/B use original background rgba(0,0,0,.9); do not set opacity on the whole minimap because dots, selection marks and guide must stay opaque. B zone colors remain. User requests code checks and GitHub push only, then hands off live Pages propagation verification to the user; do not wait/poll or browser-check public deployment unless asked again.
+
+## Latest B grid change (supersedes aisle-based partition)
+User confirmed regular 4x4 physical cells, including aisle/empty cells, instead of 16x16. All zones use four coordinate pitches; final row clips to the actual last row. Current map has 20 columns by 13 rows including gaps => 5x4 zones. Empty zones remain for stable grid boundaries. Main and mini zone rectangles share one coordinate system transformed via matching seat centers, not seat bounding boxes. Row lightness spread increased and horizontal boundaries reinforced to make front/back grouping visible. A unchanged.

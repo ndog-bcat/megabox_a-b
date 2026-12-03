@@ -9,10 +9,15 @@ const zones=buildZones(seats),members=zones.flatMap(z=>z.seats);
 assert.equal(zones.length,20);assert.equal(members.length,210);assert.equal(new Set(members.map(s=>s.id)).size,210);
 for(const z of zones){
  const xs=[...new Set(z.seats.map(s=>s.x))].sort((a,b)=>a-b);
- assert(xs.every((x,i)=>!i||x-xs[i-1]<=34),'Zone crosses aisle');
+ assert(z.width<=136&&z.height<=136,'Zone exceeds four physical cells');
+ assert(xs.every(x=>x>=z.x&&x<z.x+z.width));
  assert(new Set(z.seats.map(s=>s.y)).size<=4);
 }
-assert.deepEqual(partitions(seats.map(s=>s.x)).map(g=>g.length),[4,4,3,3,4]);
-assert.deepEqual(partitions(seats.map(s=>s.y)).map(g=>g.length),[4,3,3,3]);
+assert.deepEqual(zones.filter(z=>z.row===0).map(z=>z.width),[136,136,136,136,136]);
+assert.deepEqual(zones.filter(z=>z.column===0).map(z=>z.height),[136,136,136,34]);
+assert(zones.some(z=>z.seats.length===0),'Keep empty-cell zones for consistent grid');
+const sample=id=>zones.find(z=>z.seats.some(s=>s.id===id));
+assert.equal(sample(seats.find(s=>s.x===238&&s.y===102).id).column,1);
+assert.equal(sample(seats.find(s=>s.x===340&&s.y===102).id).column,2);
 assert.equal(fs.readFileSync('A/interactions.js','utf8'),fs.readFileSync('B/interactions.js','utf8'));
-console.log('20 aisle-aware zones; all 210 seats covered once; no aisle crossing; balanced rows/columns; shared selection behavior PASS');
+console.log('Regular 4x4 cell grid including aisles/empty cells; 20 zones; 210 seats covered once; clipped final row; shared selection behavior PASS');

@@ -13,8 +13,18 @@
     });
   }
   function buildZones(seats){
-    const columns=partitions(seats.map(s=>s.x)),rows=partitions(seats.map(s=>s.y));
-    return rows.flatMap((ys,r)=>columns.map((xs,c)=>({id:`${r+1}-${c+1}`,row:r,column:c,seats:seats.filter(s=>xs.includes(s.x)&&ys.includes(s.y))}))).filter(z=>z.seats.length);
+    const axis=key=>{
+      const values=[...new Set(seats.map(s=>s[key]))].sort((a,b)=>a-b);
+      const pitch=Math.min(...values.slice(1).map((v,i)=>v-values[i]));
+      return {start:values[0],pitch,cells:Math.round((values.at(-1)-values[0])/pitch)+1};
+    };
+    const x=axis('x'),y=axis('y');
+    return Array.from({length:Math.ceil(y.cells/4)},(_,r)=>Array.from({length:Math.ceil(x.cells/4)},(_,c)=>({
+      id:`${r+1}-${c+1}`,row:r,column:c,
+      x:x.start+c*4*x.pitch-(x.pitch-30)/2,y:y.start+r*4*y.pitch-(y.pitch-30)/2,
+      width:Math.min(4,x.cells-c*4)*x.pitch,height:Math.min(4,y.cells-r*4)*y.pitch,
+      seats:seats.filter(s=>Math.floor(Math.round((s.x-x.start)/x.pitch)/4)===c&&Math.floor(Math.round((s.y-y.start)/y.pitch)/4)===r)
+    }))).flat();
   }
   if(typeof module!=='undefined')module.exports={partitions,buildZones};
   if(typeof document==='undefined')return;
@@ -24,33 +34,38 @@
   const seats=controls.map(b=>({id:b.getAttribute('seatuniqno'),x:parseFloat(b.style.left),y:parseFloat(b.style.top),width:parseFloat(b.style.width)||30,height:30,element:b}));
   const miniById=new Map(dots.map(d=>[d.getAttribute('seatuniqno'),d]));
   const zones=buildZones(seats),rowCount=Math.max(...zones.map(z=>z.row))+1;
-  // Five muted hues for the five aisle-aware horizontal groups in this layout.
+  // Regular four-cell zones include empty seats and aisles in the coordinate grid.
   const hues=[190,245,95,45,350];
   const mainLayer=document.createElement('div'),miniLayer=document.createElement('div');
   [mainLayer,miniLayer].forEach(layer=>{layer.className='fixed-zone-layer';layer.setAttribute('aria-hidden','true');});
   area.prepend(mainLayer);miniArea.prepend(miniLayer);
-  function draw(layer,zone,items,pad){
-    if(!items.length)return;
-    const x=Math.min(...items.map(s=>s.x))-pad,y=Math.min(...items.map(s=>s.y))-pad;
-    const right=Math.max(...items.map(s=>s.x+s.width))+pad,bottom=Math.max(...items.map(s=>s.y+s.height))+pad;
+  // Derive the miniature mapping from matching seat centers, so empty cells align too.
+  function miniatureAxis(axis){
+    const dimension=axis==='x'?'width':'height',position=axis==='x'?'left':'top';
+    const pairs=seats.flatMap(s=>{const d=miniById.get(s.id);return d?[[s[axis]+s[dimension]/2,parseFloat(d.style[position])+(parseFloat(d.style[dimension])||4)/2]]:[];});
+    const a=pairs[0],b=pairs.find(p=>p[0]!==a[0]),scale=(b[1]-a[1])/(b[0]-a[0]);
+    return {scale,offset:a[1]-a[0]*scale};
+  }
+  const mx=miniatureAxis('x'),my=miniatureAxis('y');
+  function draw(layer,zone,items,bounds){
     const rect=document.createElement('div');rect.className='fixed-zone';rect.dataset.zoneId=zone.id;
-    const lightness=0.30+zone.row/Math.max(1,rowCount-1)*0.15,hue=hues[zone.column%hues.length];
-    const fill=`oklch(${lightness} 0.055 ${hue})`,edge=`oklch(${lightness+0.16} 0.065 ${hue} / .7)`;
-    Object.assign(rect.style,{left:x+'px',top:y+'px',width:(right-x)+'px',height:(bottom-y)+'px',background:fill,borderColor:edge});
+    const lightness=0.25+zone.row/Math.max(1,rowCount-1)*0.18,hue=hues[zone.column%hues.length];
+    const fill=`oklch(${lightness} 0.055 ${hue})`,edge=`oklch(${lightness+0.24} 0.065 ${hue} / .9)`;
+    Object.assign(rect.style,{left:bounds.x+'px',top:bounds.y+'px',width:bounds.width+'px',height:bounds.height+'px',background:fill,borderColor:edge});
     layer.append(rect);
     const depth=zone.row/Math.max(1,rowCount-1);
     items.forEach(s=>{if(s.element){
       s.element.dataset.zoneId=zone.id;
-      s.element.style.setProperty('--zone-seat-fill',`oklch(${0.36+depth*0.09} 0.05 ${hue})`);
-      s.element.style.setProperty('--zone-seat-accent',`oklch(${0.65+depth*0.12} 0.10 ${hue})`);
+      s.element.style.setProperty('--zone-seat-fill',`oklch(${0.30+depth*0.21} 0.05 ${hue})`);
+      s.element.style.setProperty('--zone-seat-accent',`oklch(${0.56+depth*0.27} 0.10 ${hue})`);
     }});
   }
   zones.forEach(zone=>{
-    draw(mainLayer,zone,zone.seats,2);
+    draw(mainLayer,zone,zone.seats,zone);
     const miniature=zone.seats.flatMap(s=>{
       const d=miniById.get(s.id);return d?[{x:parseFloat(d.style.left),y:parseFloat(d.style.top),width:parseFloat(d.style.width)||4,height:parseFloat(d.style.height)||4,element:d}]:[];
     });
-    draw(miniLayer,zone,miniature,0.363636);
+    draw(miniLayer,zone,miniature,{x:zone.x*mx.scale+mx.offset,y:zone.y*my.scale+my.offset,width:zone.width*mx.scale,height:zone.height*my.scale});
   });
   // Match each miniature's availability to its source seat, including the last-person rule.
   function syncAvailability(){controls.forEach(b=>{
