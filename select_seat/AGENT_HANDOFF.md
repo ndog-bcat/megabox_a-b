@@ -97,3 +97,6 @@ A remains unchanged. B adds only zones.css/zones.js. Its moving rectangle is hid
 
 ## B seat-level zone color reinforcement
 Available seats now have a muted zone-colored fill and a 4px matching top strip. Strip does not cover seat labels or borders. Selected purple seats suppress the tint/strip, and reserved/disabled states keep gray and no strip. Miniature available dots use the exact same accent token as the main seat strip. A MutationObserver mirrors main-seat availability (including odd-seat blocking for a single remaining person) onto mini dots. No input or selection behavior is added. Background zones remain as secondary cues. A unchanged.
+
+## Minimap transparency and deployment verification preference
+Both A/B use original background rgba(0,0,0,.9); do not set opacity on the whole minimap because dots, selection marks and guide must stay opaque. B zone colors remain. User requests code checks and GitHub push only, then hands off live Pages propagation verification to the user; do not wait/poll or browser-check public deployment unless asked again.

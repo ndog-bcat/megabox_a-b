@@ -9,7 +9,7 @@ html{height:100%;background:#1a1a1a}body{height:100vh;height:100dvh;overflow:hid
 #complete,#applyPeople{width:100%;height:56px;border:0;border-radius:10px;background:var(--action-purple);color:#fff;font-size:17px;font-weight:700;margin:0}
 #complete:disabled,#applyPeople:disabled{background:#ccc;color:#fff;cursor:default}
 button.seat-condition.local-selected{background:var(--seat-purple)!important;background-image:none!important;color:white!important}button.seat-condition.local-selected:after{border:1px solid #fff!important}
-.seat-mini-view{left:0!important;top:55px!important;background:#000!important}
+.seat-mini-view{left:0!important;top:55px!important;background:rgba(0,0,0,.9)!important}
 .seat-mini-view .view-area{border:4px solid var(--seat-purple)!important;z-index:2;pointer-events:none}
 .seat-mini-view .seat-area .seat.local-selected{background:var(--seat-purple)!important}
 .seat-mini-view .seat-area .seat.possible:not(.local-selected){background:#f1f1f2}

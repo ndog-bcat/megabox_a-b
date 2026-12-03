@@ -37,7 +37,7 @@ for(const version of ['A','B']){
  // Original behavior: crossing the limit retains the previous offset, rather than snapping to a clamped edge.
  wrap.scrollLeft=900;wrap.scrollTop=900;wrap.listeners.scroll();assert.equal(ids.mini_guide_line.style.left,'30px');assert.equal(ids.mini_guide_line.style.top,'20px');
  window.addEventListener('resize',()=>{});assert.equal(ids.mini_guide_line.style.height,'57.6px');
- assert(html.includes('mobile.css?v=9'));assert(!html.includes('border: 4px solid rgb(164, 164, 164)'));
+ assert(html.includes('mobile.css?v=10'));assert(!html.includes('border: 4px solid rgb(164, 164, 164)'));
  console.log(`${version}: 210 seats; pair / single / odd counts; native alert; cancel/confirm reset; four counters; zero disabled; minimap selection and scrolling PASS`);
 }
 for(const f of ['app.js','interactions.js','app.css','mobile.css','minimap.css','original.css'])assert(fs.readFileSync(`A/${f}`).equals(fs.readFileSync(`B/${f}`)),f);
