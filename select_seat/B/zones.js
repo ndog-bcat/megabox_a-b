@@ -38,7 +38,12 @@
     const fill=`oklch(${lightness} 0.055 ${hue})`,edge=`oklch(${lightness+0.16} 0.065 ${hue} / .7)`;
     Object.assign(rect.style,{left:x+'px',top:y+'px',width:(right-x)+'px',height:(bottom-y)+'px',background:fill,borderColor:edge});
     layer.append(rect);
-    items.forEach(s=>{if(s.element)s.element.dataset.zoneId=zone.id;});
+    const depth=zone.row/Math.max(1,rowCount-1);
+    items.forEach(s=>{if(s.element){
+      s.element.dataset.zoneId=zone.id;
+      s.element.style.setProperty('--zone-seat-fill',`oklch(${0.36+depth*0.09} 0.05 ${hue})`);
+      s.element.style.setProperty('--zone-seat-accent',`oklch(${0.65+depth*0.12} 0.10 ${hue})`);
+    }});
   }
   zones.forEach(zone=>{
     draw(mainLayer,zone,zone.seats,2);
@@ -47,4 +52,11 @@
     });
     draw(miniLayer,zone,miniature,0.363636);
   });
+  // Match each miniature's availability to its source seat, including the last-person rule.
+  function syncAvailability(){controls.forEach(b=>{
+    const dot=miniById.get(b.getAttribute('seatuniqno'));
+    if(dot)dot.classList.toggle('zone-unavailable',b.disabled&&!b.classList.contains('local-selected'));
+  });}
+  syncAvailability();
+  new MutationObserver(syncAvailability).observe(area,{subtree:true,attributes:true,attributeFilter:['class','disabled']});
 })();
