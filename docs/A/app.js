@@ -6,9 +6,17 @@ const rates=[15000,12000,7000,7000]; // Example rates. Adult matches supplied 30
 let counts=[2,0,0,0],draft=[...counts],hideTimer;
 const total=()=>counts.reduce((a,b)=>a+b,0), draftTotal=()=>draft.reduce((a,b)=>a+b,0);
 const seatName=b=>b.getAttribute('rownm')+b.getAttribute('seatno');
+// Captured layout values, calculated by the original from its seat map.
+// Do not derive this rectangle from phone viewport/footer dimensions.
+const miniWidth=parseFloat(mini.style.width)||171, miniHeight=parseFloat(mini.style.height)||130.2;
+const guideWidth=parseFloat(guide.style.width)||62.4, guideHeight=parseFloat(guide.style.height)||57.6;
+guide.style.width=guideWidth+'px';guide.style.height=guideHeight+'px';
+guide.style.left='0px';guide.style.top='0px';
 function showMini(){
- guide.style.left=Math.max(0,Math.min(wrap.scrollLeft/3,mini.clientWidth-guide.offsetWidth))+'px';
- guide.style.top=Math.max(0,Math.min(wrap.scrollTop/3,mini.clientHeight-guide.offsetHeight))+'px';
+ // Original: update each axis only while inside the allowed range; no easing.
+ const x=wrap.scrollLeft/3,y=wrap.scrollTop/3;
+ if(x<=miniWidth-guideWidth)guide.style.left=x+'px';
+ if(y<=miniHeight-guideHeight)guide.style.top=y+'px';
  mini.classList.remove('display-none');clearTimeout(hideTimer);hideTimer=setTimeout(()=>mini.classList.add('display-none'),700);
 }
 function partner(b){
@@ -61,7 +69,6 @@ $('complete').onclick=()=>{$('notice').textContent='과제용 화면입니다. �
 function layout(){
  const h=document.querySelector('.demo-footer').getBoundingClientRect().height;
  document.documentElement.style.setProperty('--footer-height',h+'px');
- guide.style.height=Math.min(mini.clientHeight,wrap.clientHeight/3)+'px';
 }
 window.addEventListener('resize',layout);
 if(window.ResizeObserver)new ResizeObserver(layout).observe(document.querySelector('.demo-footer'));

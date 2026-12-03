@@ -11,7 +11,7 @@
 - Pages: main 브랜치의 /docs. A 주소는 https://ndog-bcat.github.io/megabox_a-b/A/ , B는 /B/ . 현재 배포 커밋 반영 여부는 응답으로 확인하세요.
 - 로컬 A/, B/가 편집 기준입니다. github-publish/는 실제 Git 체크아웃입니다. 두 경로를 혼동하지 마세요.
 - A와 B 각각 index.html, interactions.js, app.js, app.css, mobile.css, minimap.css, original.css 7개 실행 파일.
-- 실제 로드되는 스크립트는 interactions.js?v=2. app.js는 같은 내용의 호환 사본. 동시에 로드하지 마세요.
+- 실제 로드되는 스크립트는 interactions.js?v=3. app.js는 같은 내용의 호환 사본. 동시에 로드하지 마세요.
 - 수정 후 python sync-site.py로 docs/A 및 docs/B에 동기화. git 체크아웃에도 수정 파일을 복사하여 커밋/푸시합니다.
 - prepare-versions.py와 update-seat-ui.py는 최초 생성용으로 반복 실행하면 변경을 덮어쓸 수 있습니다.
 
@@ -37,7 +37,7 @@
 - 인원변경 패널은 캡처 구조를 기준으로 새로 작성. 광고 배너는 텍스트/그라데이션 대체물. 모든 화면의 픽셀 일치 검증 아님.
 - 일부 원본 CSS 이미지·폰트가 외부 공개 URL을 참조하므로 완전 오프라인 앱은 아님.
 - native alert/confirm 제목·테마는 브라우저가 정하므로 실제 배포 도메인이 표시됩니다. m.megabox.co.kr 제목을 사칭하지 않습니다.
-- 전체뷰 위치 계산은 추출 원본의 스크롤/3을 사용하고 경계를 제한. 모든 화면 크기에서 원본 위치 산식 동일성 미검증.
+- 전체뷰 위치 계산은 추출 원본의 스크롤/3을 사용하고 원본의 조건부 경계 갱신을 적용. 모든 화면 크기에서 원본 위치 산식 동일성 미검증.
 
 ## 확보 자료
 
@@ -59,3 +59,13 @@
 프로젝트 루트에서 python -m http.server 8000 --bind 0.0.0.0 --directory docs 실행.
 노트북 http://localhost:8000/ , 같은 Wi-Fi 폰은 실제 노트북 Wi-Fi IPv4:8000 접속.
 USB reverse는 승인 거절되어 설정하지 않았습니다. Pages는 USB나 노트북 서버 없이 이용 가능합니다.
+
+## ミニマップ / 미니맵 원본 이동 복원
+
+- 최신 수정: 틀을 viewport 높이/3으로 늘리던 코드를 제거. 캡처 당시 원본의 62.4×57.6px를 유지.
+- 원본 생성식: 내부 miniWidth = seatAreaWidth/5 + margin, 틀 width=miniWidth/2.5. 현재 내부는156×115.2px, 바깥171×130.2px. 현재 상영관은 틀 height=115.2/2=57.6px.
+- 낮은 상영관의 원본 분기에는 tempHeight/2+10이라는 별도 식이 있음. 이 페이지는 현재 상영관 1개 캡처만 사용.
+- 이동 x=scrollLeft/3,y=scrollTop/3. 각 축이 (바깥 미니맵 크기−틀 크기) 이하인 경우에만 위치 갱신. 초과하면 마지막 위치 유지. 별도 easing/transition/속도계수 없음.
+- CSS width/height 값을 그대로 사용. border가 포함된 offsetWidth를 써서 경계를 달리 계산하지 않음. 숨김 상태의 clientWidth=0에도 영향받지 않음.
+- 700ms 후 숨김 및 선택 좌석 보라색 마킹은 유지.
+- 원본 참고: 로컬 A/reference/minimap-source.js. 화면 확대율에 맞춰 새로 설계한 정확한 viewport 축척 사각형이 아니라 원본 사이트 산식을 재현한 것.

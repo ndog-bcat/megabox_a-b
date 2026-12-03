@@ -26,7 +26,11 @@ for(const version of ['A','B']){
  ids.changePeople.onclick();ids.resetPeople.onclick();assert(ids.applyPeople.disabled);assert.equal(ids.draftSummary.textContent,'관람 인원을 선택해주세요.');
  ids.plus1.onclick();ids.plus2.onclick();ids.plus3.onclick();ids.applyPeople.onclick();assert(ids.people.textContent.includes('청소년1'));assert(ids.people.textContent.includes('경로1'));assert(ids.people.textContent.includes('우대1'));
  wrap.scrollLeft=90;wrap.scrollTop=60;wrap.listeners.scroll();assert(!mini.classList.contains('display-none'));assert.equal(ids.mini_guide_line.style.left,'30px');context.hide();assert(mini.classList.contains('display-none'));
- assert(html.includes('mobile.css?v=2'));assert(!html.includes('border: 4px solid rgb(164, 164, 164)'));
+ assert.equal(ids.mini_guide_line.style.width,'62.4px');assert.equal(ids.mini_guide_line.style.height,'57.6px');
+ // Original behavior: crossing the limit retains the previous offset, rather than snapping to a clamped edge.
+ wrap.scrollLeft=900;wrap.scrollTop=900;wrap.listeners.scroll();assert.equal(ids.mini_guide_line.style.left,'30px');assert.equal(ids.mini_guide_line.style.top,'20px');
+ window.addEventListener('resize',()=>{});assert.equal(ids.mini_guide_line.style.height,'57.6px');
+ assert(html.includes('mobile.css?v=3'));assert(!html.includes('border: 4px solid rgb(164, 164, 164)'));
  console.log(`${version}: 210 seats; pair / single / odd counts; native alert; cancel/confirm reset; four counters; zero disabled; minimap selection and scrolling PASS`);
 }
 for(const f of ['index.html','app.js','interactions.js','app.css','mobile.css','minimap.css','original.css'])assert(fs.readFileSync(`A/${f}`).equals(fs.readFileSync(`B/${f}`)),f);
