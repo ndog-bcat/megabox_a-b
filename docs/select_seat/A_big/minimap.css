@@ -1,0 +1,12 @@
+.seat-mini-view { position: fixed; left: 18px; top: 72px; min-width: 126px; min-height: 64px; background: rgba(0, 0, 0, 0.9); z-index: 10001; }
+.seat-mini-view .view-area { position: absolute; left: 10px; top: 8px; width: 36px; height: 50px; margin: 0px auto; border: 1px solid rgb(164, 164, 164); }
+.seat-mini-view .seat-area { position: relative; display: block; width: 100%; min-height: 64px; margin: 0px auto; }
+.seat-mini-view .seat-area .row-wrap { position: relative; display: block; overflow: hidden; width: 100%; min-height: 74px; }
+.seat-mini-view .seat-area .row-wrap .seat { position: absolute; margin: 0px 3px 0px 0px; display: inline-block; width: 3px; height: 3px; border: 0px; font-size: 0px; background: rgba(153, 153, 153, 0.3); }
+.seat-mini-view .seat-area .row-wrap .seat.basic { background: rgb(51, 51, 51); }
+.seat-mini-view .seat-area .row-wrap .seat.finish, .seat-mini-view .seat-area .row-wrap .seat.impossible { background: rgb(164, 164, 164); }
+.seat-mini-view .seat-area .row-wrap .seat.possible { background-color: rgb(241, 241, 242); }
+#prevSeatInfo .impossible, .seat-mini-view .impossible { background-color: rgb(164, 164, 164); }
+#prevSeatInfo .selected, .seat-mini-view .selected { background-color: rgb(204, 204, 204); }
+#prevSeatInfo .basic, .seat-mini-view .basic { background-color: rgb(51, 51, 51); }
+.seat-mini-view.display-none { display: none !important; }

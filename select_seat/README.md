@@ -11,3 +11,12 @@
 이 폴더에서 `node check-seat-flow.cjs`로 동작 검사합니다. 오래된 check-ui.cjs는 사용하지 않습니다.
 
 저장소 루트에서 `python -m http.server 8000 --directory docs` 실행 후 `/select_seat/`로 접속할 수 있습니다.
+### 큰 관 버전
+
+- `A_big/`: 큰 관 원본 배치 및 움직이는 전체뷰 위치 틀
+- `B_big/`: 같은 큰 관에 B의 4×4칸 구역색 적용
+
+듄: 파트 3 · 상암월드컵경기장 DOLBY VISION+ATMOS · 12.18(금) 13:40. USB로 연결한 원본의 좌석 342개와 출입구 3개, 예약된 좌석 및 전체뷰 치수를 반영했습니다. 전체뷰 218.6×150.6px, 위치 틀 81.44×67.8px입니다. 기존 A/B는 유지합니다. 이미지와 폰트는 원본 외부 주소를 사용합니다. 금액과 인원변경은 기존 과제용 시뮬레이션이며 실제 예매에 연결되지 않습니다.
+
+로컬 검사: `cd select_seat` 후 `node check-big.cjs`. 배포용 폴더 동기화: 저장소 루트에서 `python select_seat/sync-site.py`. 커밋·push·배포 확인은 사용자가 직접 진행합니다.
+

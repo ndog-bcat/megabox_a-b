@@ -1,0 +1,110 @@
+{
+  "movie": "듄: 파트 3",
+  "theater": "상암월드컵경기장 DOLBY VISION+ATMOS",
+  "dateTime": "12.18(금) 13:40",
+  "seatCount": 342,
+  "exitCount": 3,
+  "metrics": [
+    {
+      "id": "",
+      "class": "seat-mini-view display-none",
+      "style": "left: 0px; top: 55px; width: 218.6px; min-width: 218.6px; height: 150.6px; min-height: 150.6px;",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "background": "rgba(0, 0, 0, 0.9) none repeat scroll 0% 0% / auto padding-box border-box"
+    },
+    {
+      "id": "mini_guide_line",
+      "class": "view-area",
+      "style": "border: 4px solid rgb(102, 25, 255); left: 17.4444px; top: 7.66667px; width: 81.44px; height: 67.8px;",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "background": "rgba(0, 0, 0, 0) none repeat scroll 0% 0% / auto padding-box border-box"
+    },
+    {
+      "id": "mini_area",
+      "class": "row",
+      "style": "width: 203.6px; height: 135.6px;",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "background": "rgba(0, 0, 0, 0) none repeat scroll 0% 0% / auto padding-box border-box"
+    },
+    {
+      "id": "seat_wrap",
+      "class": "seat-wrap",
+      "style": "min-height: 300px; height: 594px;",
+      "rect": {
+        "x": 0,
+        "y": 56,
+        "width": 360,
+        "height": 594,
+        "top": 56,
+        "right": 360,
+        "bottom": 650,
+        "left": 0
+      },
+      "background": "rgb(26, 26, 26) none repeat scroll 0% 0% / auto padding-box border-box"
+    },
+    {
+      "id": "seat_area",
+      "class": "seat-area",
+      "style": "width: 1002px; height: 608px;",
+      "rect": {
+        "x": -34.333335876464844,
+        "y": 213,
+        "width": 1002,
+        "height": 608,
+        "top": 213,
+        "right": 967.6666641235352,
+        "bottom": 821,
+        "left": -34.333335876464844
+      },
+      "background": "rgba(0, 0, 0, 0) none repeat scroll 0% 0% / auto padding-box border-box"
+    },
+    {
+      "id": "",
+      "class": "layer seatSelectPop",
+      "style": null,
+      "rect": {
+        "x": 0,
+        "y": 405,
+        "width": 360,
+        "height": 244,
+        "top": 405,
+        "right": 360,
+        "bottom": 649,
+        "left": 0
+      },
+      "background": "rgb(255, 255, 255) none repeat scroll 0% 0% / auto padding-box border-box"
+    }
+  ],
+  "originalMiniBehavior": [
+    "//미니맵 스크롤\n        //$(window).scroll(function(e) {\n        $(\".seat-wrap\").scroll(function(e) {\n            e.preventDefault();\n\n            if(!$(\".layer-dimmed\").hasClass(\"display-none\")) {\n                return;\n            }\n\n            var scrollLeft = $(this).scrollLeft();\n            var scrollTop = $(this).scrollTop();\n\n            //스크롤 left 와 mini map 사이즈를 체크하여 가이드라인을 이동한다. (-36은 가이드라인의 width 임. left 기준 이므로 빼준다.)\n            var guideLineWidth =  $(\"#mini_guide_line\").css(\"width\").replace(/[^-\\d\\.]/g, '');\n            var guideLineHeight = $(\"#mini_guide_line\").css(\"height\").replace(/[^-\\d\\.]/g, '');\n            var seatMinViewWidth = $(\".seat-mini-view\").css(\"width\").replace(/[^-\\d\\.]/g, '');\n            var seatMinViewHeight = $(\".seat-mini-view\").css(\"height\").replace(/[^-\\d\\.]/g, '');\n\n            if((scrollLeft / 3) <= seatMinViewWidth - guideLineWidth) {\n                $(\"#mini_guide_line\").css(\"left\", (scrollLeft / 3) + \"px\");\n            }\n\n            if((scrollTop / 3) <= seatMinViewHeight - guideLineHeight) {\n                $(\"#mini_guide_line\").css(\"top\", (scrollTop / 3) + \"px\");\n            }\n\n            //미니맵 활성, 스크롤 Stop 체크 타이머\n            $(\".seat-mini-view\").removeClass(\"display-none\");\n            clearTimeout(scrollTimer);\n            scrollTimer = setTimeout( scrollStopCheck , 700);\n    \t \tif($('#guideCn').text() != ''){\n\t            if(scrollTop > 50){\n\t\t\t\t\t$('#guideCn').addClass('display-none');\n\t       \t\t}else{\n\t       \t\t\t$('#guideCn').removeClass('display-none');\n\t       \t\t}\n    \t \t}\n        });\n\n        //미니맵 비활성\n        var scrollStopCheck = function () {\n            $(\".seat-mini-view\").addClass(\"display-none\");\n        };\n\n        ",
+    "var miniWidth = (seatInitVal._seatAreaWidth / 5 + seatInitVal._miniViewMargin);\n        var miniHeight = (seatInitVal._seatAreaHeight / 5 + seatInitVal._miniViewMargin);\n        $(\".seat-mini-view\").css(\"width\", (miniWidth + 15) + \"px\");\n        $(\".seat-mini-view\").css(\"min-width\", (miniWidth + 15) + \"px\");\n        $(\"#mini_area\").css(\"width\", miniWidth + \"px\");\n        $(\"#mini_guide_line\").css(\"width\", miniWidth / 2.5 + \"px\");\n\n        \n        if(seatInitVal._seatAreaHeight > layoutHight) {\n            var tempHeight = (layoutHight / 5 + seatInitVal._miniViewMargin);\n            $(\".seat-mini-view\").css(\"height\", (tempHeight + 15) + \"px\");\n            $(\".seat-mini-view\").css(\"min-height\", (tempHeight + 15) + \"px\");\n            $(\"#mini_area\").css(\"height\", tempHeight + \"px\");\n\n            $(\"#mini_guide_line\").css(\"top\", \"0px\");\n            $(\"#mini_guide_line\").css(\"height\", (tempHeight / 2 + 10) + \"px\");\n        } else {\n            $(\".seat-mini-view\").css(\"height\", (miniHeight + 15) + \"px\");\n            $(\".seat-mini-view\").css(\"min-height\", (miniHeight + 15) + \"px\");\n            $(\"#mini_area\").css(\"height\", miniHeight + \"px\");\n\n            $(\"#mini_guide_line\").css(\"top\", seatInitVal._miniViewMargin + \"px\");\n            $(\"#mini_guide_line\").css(\"height\", miniHeight / 2 + \"px\");\n        }\n\n        \n        $(\"#mini_area\").html(\"\");\n        $(\"#mini_area\").html(sd01Thum.join(\" \"));\n        $(\".seat-wrap\").removeClass(\"display-none\");\n        \n        $('.seat-wrap').scrollLeft(window.innerWidth/2);\n\n        \n        "
+  ],
+  "scope": "Captured geometry and display metadata; existing local selection simulation and example pricing. No booking/payment calls. Initial people remain 2 to match A/B experiment."
+}
