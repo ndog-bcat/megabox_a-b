@@ -78,6 +78,7 @@
       s.element.dataset.zoneId=zone.id;
       s.element.dataset.zoneTone=palette.colored?'color':'quiet';
       s.element.style.setProperty('--zone-seat-fill',palette.seatFill);
+      s.element.style.setProperty('--zone-seat-edge',palette.edge);
       s.element.style.setProperty('--zone-seat-accent',palette.accent);
       s.element.style.setProperty('--zone-mini-fill',palette.miniFill);
       s.element.style.setProperty('--zone-label-color',palette.label);
