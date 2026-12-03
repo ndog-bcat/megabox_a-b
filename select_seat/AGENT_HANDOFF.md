@@ -8,11 +8,11 @@
 
 - A는 기준, B는 향후 수정용. 이번 원본 동작 보완은 **A와 B 모두 동일 적용**하라는 명시적 요청이 있었습니다.
 - 저장소: https://github.com/ndog-bcat/megabox_a-b
-- Pages: main 브랜치의 /docs. A 주소는 https://ndog-bcat.github.io/megabox_a-b/A/ , B는 /B/ . 현재 배포 커밋 반영 여부는 응답으로 확인하세요.
+- Pages: main 브랜치의 /docs. A 주소는 https://ndog-bcat.github.io/megabox_a-b/select_seat/A/ , B는 /select_seat/B/ . 현재 배포 커밋 반영 여부는 응답으로 확인하세요.
 - 로컬 A/, B/가 편집 기준입니다. github-publish/는 실제 Git 체크아웃입니다. 두 경로를 혼동하지 마세요.
 - A와 B 각각 index.html, interactions.js, app.js, app.css, mobile.css, minimap.css, original.css 7개 실행 파일.
 - 실제 로드되는 스크립트는 interactions.js?v=9. app.js는 같은 내용의 호환 사본. 동시에 로드하지 마세요.
-- 수정 후 python sync-site.py로 docs/A 및 docs/B에 동기화. git 체크아웃에도 수정 파일을 복사하여 커밋/푸시합니다.
+- 수정 후 python sync-site.py로 docs/select_seat/A 및 docs/select_seat/B에 동기화. git 체크아웃에도 수정 파일을 복사하여 커밋/푸시합니다.
 - prepare-versions.py와 update-seat-ui.py는 최초 생성용으로 반복 실행하면 변경을 덮어쓸 수 있습니다.
 
 ## 최신 동작
@@ -86,3 +86,6 @@ Any minus click for a nonzero category while seats are selected uses the supplie
 
 ## Collapsed footer proportions
 Original 244px target height (safe area extra as needed): heading 78px, people/price row 54px, banner30px, gap20px, payment54px, bottom8px. Title16px/24px one line, subtitle12px/18px; source font and letter spacing retained. Radius20px. Selected-seat names remain aria-live but visually hidden so selection does not add an extra row or alter sheet height. Applies to both A/B. Decorative banner is still a replacement, not the original ad image.
+
+## Repository organization
+All seat source files now live under select_seat/. Run node check-seat-flow.cjs from that folder. Run python select_seat/sync-site.py from the repository root to publish only this experiment to docs/select_seat/. Root docs/index.html is the multi-project hub. Public seat links use /megabox_a-b/select_seat/A/ and /select_seat/B/. Legacy /A/ and /B/ redirect to the new locations. Root GitHub Pages source remains main /docs. Other project folders may be added alongside select_seat/.

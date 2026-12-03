@@ -1,5 +1,11 @@
-# 메가박스 좌석 UI A/B
+# FHCI 과제 모음
 
-과제용 좌석 UI 비교. A는 기준 버전, B는 수정용 복사본입니다.
+여러 과제의 소스를 개별 폴더로 관리합니다.
 
-구현 범위는 AGENT_HANDOFF.md를 확인하세요.
+| 과제 | 소스 | 배포 |
+| --- | --- | --- |
+| 메가박스 좌석 선택 UI | [select_seat](select_seat/) | [A/B 열기](https://ndog-bcat.github.io/megabox_a-b/select_seat/) |
+
+GitHub Pages는 main 브랜치의 docs/를 사용합니다. 각 과제의 배포 파일은 docs/과제이름/에 넣고 docs/index.html에 링크를 추가하면 됩니다.
+
+좌석 UI의 구현 범위는 [인수인계 문서](select_seat/AGENT_HANDOFF.md)를 확인하세요.
