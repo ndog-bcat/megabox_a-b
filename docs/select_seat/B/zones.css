@@ -8,7 +8,7 @@
 #mini_area .fixed-zone{border-width:.5px;border-top-width:1px;border-bottom-width:1px}
 #mini_area .seat{z-index:1}
 /* Tint available seats only. Selection purple and every disabled/finished state take precedence. */
-#seat_area button.seat-condition[data-zone-id]:enabled:not(.local-selected){background:var(--zone-seat-fill)!important;border-color:var(--zone-seat-edge)!important}
+#seat_area button.seat-condition[data-zone-id]:enabled:not(.local-selected){background:var(--zone-seat-fill)!important;border:1px solid var(--zone-seat-edge)!important;box-shadow:none!important;outline:none!important}
 #seat_area button.seat-condition[data-zone-id]:enabled:not(.local-selected) .num{color:var(--zone-label-color)!important}
 #seat_area button.seat-condition[data-zone-id]:enabled:not(.local-selected)::before{content:'';position:absolute;left:1px;right:1px;top:1px;height:4px;background:var(--zone-seat-accent);z-index:1;pointer-events:none}
 #seat_area button.seat-condition.local-selected::before,
