@@ -11,7 +11,7 @@
 - Pages: main 브랜치의 /docs. A 주소는 https://ndog-bcat.github.io/megabox_a-b/A/ , B는 /B/ . 현재 배포 커밋 반영 여부는 응답으로 확인하세요.
 - 로컬 A/, B/가 편집 기준입니다. github-publish/는 실제 Git 체크아웃입니다. 두 경로를 혼동하지 마세요.
 - A와 B 각각 index.html, interactions.js, app.js, app.css, mobile.css, minimap.css, original.css 7개 실행 파일.
-- 실제 로드되는 스크립트는 interactions.js?v=8. app.js는 같은 내용의 호환 사본. 동시에 로드하지 마세요.
+- 실제 로드되는 스크립트는 interactions.js?v=9. app.js는 같은 내용의 호환 사본. 동시에 로드하지 마세요.
 - 수정 후 python sync-site.py로 docs/A 및 docs/B에 동기화. git 체크아웃에도 수정 파일을 복사하여 커밋/푸시합니다.
 - prepare-versions.py와 update-seat-ui.py는 최초 생성용으로 반복 실행하면 변경을 덮어쓸 수 있습니다.
 
@@ -83,3 +83,6 @@ When total people minus selected seats equals 1, all unselected odd seat numbers
 
 ## Decrease people with selected seats
 Any minus click for a nonzero category while seats are selected uses the supplied native confirmation. Cancel preserves all state. Confirm clears selected seats, minimap marks, committed people and draft people to zero and keeps the same sheet open; apply/reset controls become disabled. No extra alert. Without any selected seat, minus reduces that category directly without confirmation. Regression covers three selected seats, cancel/confirm, and no-selection direct decrease.
+
+## Collapsed footer proportions
+Original 244px target height (safe area extra as needed): heading 78px, people/price row 54px, banner30px, gap20px, payment54px, bottom8px. Title16px/24px one line, subtitle12px/18px; source font and letter spacing retained. Radius20px. Selected-seat names remain aria-live but visually hidden so selection does not add an extra row or alter sheet height. Applies to both A/B. Decorative banner is still a replacement, not the original ad image.
