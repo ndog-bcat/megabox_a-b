@@ -26,16 +26,22 @@
       seats:seats.filter(s=>Math.floor(Math.round((s.x-x.start)/x.pitch)/4)===c&&Math.floor(Math.round((s.y-y.start)/y.pitch)/4)===r)
     }))).flat();
   }
-  if(typeof module!=='undefined')module.exports={partitions,buildZones};
+  function zonePalette(row,column){
+    const colored=(row+column)%2===0,hue=[190,245,95,45,350][column%5];
+    return colored?{
+      colored,fill:`oklch(0.34 0.055 ${hue})`,edge:`oklch(0.60 0.065 ${hue} / .9)`,
+      seatFill:`oklch(0.43 0.065 ${hue})`,accent:`oklch(0.76 0.10 ${hue})`,miniFill:`oklch(0.76 0.10 ${hue})`
+    }:{colored,fill:'rgba(255,255,255,.015)',edge:'rgba(255,255,255,.16)',seatFill:'#4c4c4c',accent:'transparent',miniFill:'#ddd'};
+  }
+  if(typeof module!=='undefined')module.exports={partitions,buildZones,zonePalette};
   if(typeof document==='undefined')return;
   const area=document.getElementById('seat_area'),miniArea=document.getElementById('mini_area');
   const controls=[...area.querySelectorAll('button.seat-condition')];
   const dots=[...miniArea.querySelectorAll('[seatuniqno]')];
   const seats=controls.map(b=>({id:b.getAttribute('seatuniqno'),x:parseFloat(b.style.left),y:parseFloat(b.style.top),width:parseFloat(b.style.width)||30,height:30,element:b}));
   const miniById=new Map(dots.map(d=>[d.getAttribute('seatuniqno'),d]));
-  const zones=buildZones(seats),rowCount=Math.max(...zones.map(z=>z.row))+1;
+  const zones=buildZones(seats);
   // Regular four-cell zones include empty seats and aisles in the coordinate grid.
-  const hues=[190,245,95,45,350];
   const mainLayer=document.createElement('div'),miniLayer=document.createElement('div');
   [mainLayer,miniLayer].forEach(layer=>{layer.className='fixed-zone-layer';layer.setAttribute('aria-hidden','true');});
   area.prepend(mainLayer);miniArea.prepend(miniLayer);
@@ -49,15 +55,16 @@
   const mx=miniatureAxis('x'),my=miniatureAxis('y');
   function draw(layer,zone,items,bounds){
     const rect=document.createElement('div');rect.className='fixed-zone';rect.dataset.zoneId=zone.id;
-    const lightness=0.25+zone.row/Math.max(1,rowCount-1)*0.18,hue=hues[zone.column%hues.length];
-    const fill=`oklch(${lightness} 0.055 ${hue})`,edge=`oklch(${lightness+0.24} 0.065 ${hue} / .9)`;
-    Object.assign(rect.style,{left:bounds.x+'px',top:bounds.y+'px',width:bounds.width+'px',height:bounds.height+'px',background:fill,borderColor:edge});
+    const palette=zonePalette(zone.row,zone.column);
+    rect.dataset.zoneTone=palette.colored?'color':'quiet';
+    Object.assign(rect.style,{left:bounds.x+'px',top:bounds.y+'px',width:bounds.width+'px',height:bounds.height+'px',background:palette.fill,borderColor:palette.edge});
     layer.append(rect);
-    const depth=zone.row/Math.max(1,rowCount-1);
     items.forEach(s=>{if(s.element){
       s.element.dataset.zoneId=zone.id;
-      s.element.style.setProperty('--zone-seat-fill',`oklch(${0.30+depth*0.21} 0.05 ${hue})`);
-      s.element.style.setProperty('--zone-seat-accent',`oklch(${0.56+depth*0.27} 0.10 ${hue})`);
+      s.element.dataset.zoneTone=palette.colored?'color':'quiet';
+      s.element.style.setProperty('--zone-seat-fill',palette.seatFill);
+      s.element.style.setProperty('--zone-seat-accent',palette.accent);
+      s.element.style.setProperty('--zone-mini-fill',palette.miniFill);
     }});
   }
   zones.forEach(zone=>{

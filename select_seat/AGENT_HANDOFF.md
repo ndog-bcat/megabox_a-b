@@ -103,3 +103,6 @@ Both A/B use original background rgba(0,0,0,.9); do not set opacity on the whole
 
 ## Latest B grid change (supersedes aisle-based partition)
 User confirmed regular 4x4 physical cells, including aisle/empty cells, instead of 16x16. All zones use four coordinate pitches; final row clips to the actual last row. Current map has 20 columns by 13 rows including gaps => 5x4 zones. Empty zones remain for stable grid boundaries. Main and mini zone rectangles share one coordinate system transformed via matching seat centers, not seat bounding boxes. Row lightness spread increased and horizontal boundaries reinforced to make front/back grouping visible. A unchanged.
+
+## Latest B: two-state checkerboard
+Regular 4x4 physical-cell boundaries remain. (row+column)%2 alternates colored and nearly colorless zones in both axes. Colored tiles retain the column hue, muted seat fill and bright top strip; quiet tiles use original #4c4c4c seat fill, no strip, almost transparent neutral background and neutral #ddd mini dots. The color tile strip exactly matches its miniature dot color. No front/back brightness ramp remains. Selected purple and unavailable gray take precedence. A unchanged. Deploy propagation check is delegated to user.

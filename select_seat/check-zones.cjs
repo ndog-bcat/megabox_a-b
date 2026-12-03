@@ -1,5 +1,5 @@
 const fs=require('fs'),assert=require('assert');
-const {partitions,buildZones}=require('./B/zones.js');
+const {partitions,buildZones,zonePalette}=require('./B/zones.js');
 const html=fs.readFileSync('B/index.html','utf8');
 const seats=[...html.matchAll(/<button\b[^>]*class="seat-condition[^>]*>/g)].map(m=>{
  const a=Object.fromEntries([...m[0].matchAll(/([\w-]+)="([^"]*)"/g)].map(x=>[x[1],x[2]]));
@@ -20,4 +20,10 @@ const sample=id=>zones.find(z=>z.seats.some(s=>s.id===id));
 assert.equal(sample(seats.find(s=>s.x===238&&s.y===102).id).column,1);
 assert.equal(sample(seats.find(s=>s.x===340&&s.y===102).id).column,2);
 assert.equal(fs.readFileSync('A/interactions.js','utf8'),fs.readFileSync('B/interactions.js','utf8'));
+for(const z of zones){
+ const p=zonePalette(z.row,z.column);
+ for(const adjacent of zones.filter(n=>(n.row===z.row&&Math.abs(n.column-z.column)===1)||(n.column===z.column&&Math.abs(n.row-z.row)===1)))assert.notEqual(p.colored,zonePalette(adjacent.row,adjacent.column).colored,'Adjacent zones must alternate on both axes');
+ if(!p.colored){assert.equal(p.seatFill,'#4c4c4c');assert.equal(p.accent,'transparent');assert.equal(p.miniFill,'#ddd');}
+ else assert.equal(p.accent,p.miniFill);
+}
 console.log('Regular 4x4 cell grid including aisles/empty cells; 20 zones; 210 seats covered once; clipped final row; shared selection behavior PASS');
