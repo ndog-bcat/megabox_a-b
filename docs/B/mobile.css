@@ -42,3 +42,7 @@ dialog.people-sheet{padding:20px 18px max(8px,env(safe-area-inset-bottom));borde
 .people-sheet .study-banner{margin:12px 0 20px;height:30px;line-height:30px}
 .people-sheet #applyPeople,#complete{height:54px;font-size:16px;font-weight:700}
 .people-sheet::backdrop{background:#000c}
+/* Original single-person state: odd numbered seats have no white frame. */
+button.seat-condition.single-unavailable{background:#aaa!important;background-image:none!important;color:#fff!important}
+button.seat-condition.single-unavailable::after{display:none!important}
+button.seat-condition.single-unavailable .num{color:#fff!important;text-indent:0}

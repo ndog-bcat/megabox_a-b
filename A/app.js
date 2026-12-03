@@ -2,6 +2,7 @@
 const $=id=>document.getElementById(id), wrap=$('seat_wrap'), mini=document.querySelector('.seat-mini-view'), guide=$('mini_guide_line');
 const buttons=[...wrap.querySelectorAll('button.seat-condition')], dots=[...mini.querySelectorAll('[seatuniqno]')];
 const selected=new Set(), groups=new Map(), labels=['성인','청소년','경로','우대'];
+const permanentlyUnavailable=new Set(buttons.filter(b=>b.classList.contains('finish')||b.getAttribute('seatclasscd')==='DISABLED_CLS'));
 const rates=[15000,12000,7000,7000]; // Example rates. Adult matches supplied 30,000 / 2 screenshot.
 let counts=[2,0,0,0],draft=[...counts],hideTimer;
 const total=()=>counts.reduce((a,b)=>a+b,0), draftTotal=()=>draft.reduce((a,b)=>a+b,0);
@@ -28,8 +29,9 @@ function partner(b){
 }
 buttons.forEach(b=>{
  b.classList.remove('choice','view','impossible','on');
- b.disabled=b.classList.contains('finish')||b.getAttribute('seatclasscd')==='DISABLED_CLS';b.setAttribute('aria-label',seatName(b));
+ b.disabled=permanentlyUnavailable.has(b);b.setAttribute('aria-label',seatName(b));
  b.addEventListener('click',()=>{
+  if(b.disabled)return;
   if(selected.has(b)){(groups.get(b)||[b]).forEach(n=>{selected.delete(n);groups.delete(n);});}
   else{
    if(!total()){window.alert('관람하실 인원을 먼저 선택해주세요.');return;}
@@ -42,7 +44,13 @@ buttons.forEach(b=>{
  });
 });
 function render(){
- buttons.forEach(b=>{b.classList.toggle('local-selected',selected.has(b));b.setAttribute('aria-pressed',String(selected.has(b)));});
+ const singleRemaining=total()-selected.size===1;
+ buttons.forEach(b=>{
+  const singleBlocked=singleRemaining&&!selected.has(b)&&!permanentlyUnavailable.has(b)&&Number(b.getAttribute('seatno'))%2===1;
+  b.disabled=permanentlyUnavailable.has(b)||singleBlocked;
+  b.classList.toggle('single-unavailable',singleBlocked);
+  b.classList.toggle('local-selected',selected.has(b));b.setAttribute('aria-pressed',String(selected.has(b)));
+ });
  const ids=new Set([...selected].map(b=>b.getAttribute('seatuniqno')));
  dots.forEach(d=>d.classList.toggle('local-selected',ids.has(d.getAttribute('seatuniqno'))));
  $('people').textContent=total()?counts.map((n,i)=>n?labels[i]+n:'').filter(Boolean).join(' · '):'관람 인원을 선택해주세요.';

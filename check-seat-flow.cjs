@@ -22,8 +22,8 @@ for(const version of ['A','B']){
  click('G12');confirmAnswer=false;ids.reset.onclick();assert.equal(pressed().length,2);
  confirmAnswer=true;ids.reset.onclick();assert.equal(pressed().length,0);assert.equal(marked().length,0);assert(ids.complete.disabled);assert(!ids.peopleDialog.open);assert(ids.applyPeople.disabled);assert.equal(ids.applyPeople.textContent,'인원변경 완료');assert.equal(alerts.length,0);assert(confirmations.at(-1).includes('좌석을 새로고침하시겠습니까?'));
  click('G12');assert.equal(alerts.pop(),'관람하실 인원을 먼저 선택해주세요.');assert.equal(pressed().length,0);assert(!ids.peopleDialog.open);
- ids.plus0.onclick();assert(!ids.applyPeople.disabled);ids.applyPeople.onclick();click('G12');assert.equal(pressed().length,1);assert.equal(marked().length,1);assert.equal(ids.price.textContent,'15,000원');click('G12');assert.equal(pressed().length,0);
- ids.changePeople.onclick();ids.plus0.onclick();ids.plus0.onclick();ids.applyPeople.onclick();click('G12');assert.equal(pressed().length,2);click('F12');assert.equal(pressed().length,3);assert.equal(marked().length,3);click('F12');assert.equal(pressed().length,2);click('G12');assert.equal(pressed().length,0);
+ ids.plus0.onclick();assert(!ids.applyPeople.disabled);ids.applyPeople.onclick();assert(seat('G11').disabled);assert(seat('G11').classList.contains('single-unavailable'));assert(!seat('G12').disabled);seat('G11').listeners.click();assert.equal(pressed().length,0);click('G12');assert.equal(pressed().length,1);assert.equal(marked().length,1);assert.equal(ids.price.textContent,'15,000원');click('G12');assert.equal(pressed().length,0);assert(seat('G11').disabled);
+ ids.changePeople.onclick();ids.plus0.onclick();ids.plus0.onclick();ids.applyPeople.onclick();assert(!seat('G11').disabled);click('G12');assert.equal(pressed().length,2);assert(seat('F11').disabled);assert(!seat('F12').disabled);assert(!seat('G11').disabled);click('F12');assert.equal(pressed().length,3);assert.equal(marked().length,3);click('F12');assert.equal(pressed().length,2);assert(seat('F11').disabled);click('G12');assert.equal(pressed().length,0);assert(!seat('F11').disabled);assert(!seat('G11').disabled);
  ids.changePeople.onclick();ids.resetPeople.onclick();assert(ids.peopleDialog.open);assert.equal(alerts.length,0);assert(ids.applyPeople.disabled);assert.equal(ids.draftSummary.textContent,'관람 인원을 선택해주세요.');
  ids.plus1.onclick();ids.plus2.onclick();ids.plus3.onclick();ids.applyPeople.onclick();assert(ids.people.textContent.includes('청소년1'));assert(ids.people.textContent.includes('경로1'));assert(ids.people.textContent.includes('우대1'));
  wrap.scrollLeft=90;wrap.scrollTop=60;wrap.listeners.scroll();assert(!mini.classList.contains('display-none'));assert.equal(ids.mini_guide_line.style.left,'30px');context.hide();assert(mini.classList.contains('display-none'));
@@ -31,7 +31,7 @@ for(const version of ['A','B']){
  // Original behavior: crossing the limit retains the previous offset, rather than snapping to a clamped edge.
  wrap.scrollLeft=900;wrap.scrollTop=900;wrap.listeners.scroll();assert.equal(ids.mini_guide_line.style.left,'30px');assert.equal(ids.mini_guide_line.style.top,'20px');
  window.addEventListener('resize',()=>{});assert.equal(ids.mini_guide_line.style.height,'57.6px');
- assert(html.includes('mobile.css?v=6'));assert(!html.includes('border: 4px solid rgb(164, 164, 164)'));
+ assert(html.includes('mobile.css?v=7'));assert(!html.includes('border: 4px solid rgb(164, 164, 164)'));
  console.log(`${version}: 210 seats; pair / single / odd counts; native alert; cancel/confirm reset; four counters; zero disabled; minimap selection and scrolling PASS`);
 }
 for(const f of ['index.html','app.js','interactions.js','app.css','mobile.css','minimap.css','original.css'])assert(fs.readFileSync(`A/${f}`).equals(fs.readFileSync(`B/${f}`)),f);

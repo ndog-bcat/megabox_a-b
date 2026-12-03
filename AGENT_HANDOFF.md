@@ -11,7 +11,7 @@
 - Pages: main 브랜치의 /docs. A 주소는 https://ndog-bcat.github.io/megabox_a-b/A/ , B는 /B/ . 현재 배포 커밋 반영 여부는 응답으로 확인하세요.
 - 로컬 A/, B/가 편집 기준입니다. github-publish/는 실제 Git 체크아웃입니다. 두 경로를 혼동하지 마세요.
 - A와 B 각각 index.html, interactions.js, app.js, app.css, mobile.css, minimap.css, original.css 7개 실행 파일.
-- 실제 로드되는 스크립트는 interactions.js?v=6. app.js는 같은 내용의 호환 사본. 동시에 로드하지 마세요.
+- 실제 로드되는 스크립트는 interactions.js?v=7. app.js는 같은 내용의 호환 사본. 동시에 로드하지 마세요.
 - 수정 후 python sync-site.py로 docs/A 및 docs/B에 동기화. git 체크아웃에도 수정 파일을 복사하여 커밋/푸시합니다.
 - prepare-versions.py와 update-seat-ui.py는 최초 생성용으로 반복 실행하면 변경을 덮어쓸 수 있습니다.
 
@@ -77,3 +77,6 @@ USB reverse는 승인 거절되어 설정하지 않았습니다. Pages는 USB나
 원본 seatSelectPop CSS 수치 적용. Spoqa Han Sans Neo 및 자간 -0.5px 복원. 제목16px/24px 한 줄 ellipsis, 설명12px/18px, 행32px+행간12px, 인원 요약54px, 카운터 폭82px, 완료버튼54px/16px, 패널 모서리20px. 원본에 없는 닫기 X는 숨기고 브라우저 뒤로/ESC로 닫기 가능. 원본 액션색 rgb(102,14,216) 적용. 선택 좌석 및 미니맵은 요청한 rgb(132,71,255) 유지. 기본 폰 화면에서 패널 목표 높이 약420px(실제 safe-area·폰트 로딩에 따라 차이). 장식 광고는 여전히 대체물.
 
 Zero-person seat click: native alert only; no automatic people sheet. Reset itself has only confirmation and clears state; no additional alert.
+
+## Single remaining seat rule
+When total people minus selected seats equals 1, all unselected odd seat numbers are disabled with #aaa fill and no white frame. Applies to initial one-person booking and the last seat of odd totals. Already selected seats remain enabled for cancellation. Cancelling a pair restores the rule based on remaining count. Permanent sold/accessible restrictions are preserved. Tested for total=1 and total=3, blocked click, pair cancellation and single cancellation.
