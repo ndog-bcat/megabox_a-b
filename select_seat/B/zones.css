@@ -1,0 +1,9 @@
+/* B replaces the moving viewport guide with fixed, non-interactive spatial color. */
+#mini_guide_line{display:none!important}
+.fixed-zone-layer{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:visible}
+.fixed-zone{position:absolute;box-sizing:border-box;border:1px solid;pointer-events:none}
+#seat_area button.seat-condition,#seat_area .exit{z-index:1}
+#mini_area{position:relative;isolation:isolate}
+#mini_area .fixed-zone-layer{z-index:-1}
+#mini_area .fixed-zone{border-width:.5px}
+#mini_area .seat{z-index:1}

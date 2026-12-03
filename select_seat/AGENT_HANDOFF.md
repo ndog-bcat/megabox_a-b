@@ -2,6 +2,8 @@
 
 ## 사용자에게 설명할 내용
 
+**현재 A/B 차이:** A는 원본의 움직이는 전체뷰 위치 틀을 유지합니다. B는 그 틀을 숨기고 통로 기준의 고정 구역색을 좌석판·전체뷰 양쪽에 표시합니다. 아래의 공통 동작 보완은 양쪽에 적용되어 있으나, 더 이상 두 버전의 시각적 안내 방식이 같지는 않습니다. B 구역은 16석을 강제하지 않으며, 현재 관은 20개 구역입니다.
+
 메가박스 모바일 웹에서 추출한 210석 배치와 스타일을 바탕으로 A/B를 만들었습니다. 최신 요청의 보라색 쌍 선택, 단일 인원 선택, 전체뷰 마킹, 인원변경 하단 패널과 초기화 시스템창을 양쪽에 동일하게 반영했습니다. 원본 화면의 모든 예외 규칙까지 완전히 복제했다고 설명하면 안 됩니다.
 
 ## A/B 및 배포
@@ -89,3 +91,6 @@ Original 244px target height (safe area extra as needed): heading 78px, people/p
 
 ## Repository organization
 All seat source files now live under select_seat/. Run node check-seat-flow.cjs from that folder. Run python select_seat/sync-site.py from the repository root to publish only this experiment to docs/select_seat/. Root docs/index.html is the multi-project hub. Public seat links use /megabox_a-b/select_seat/A/ and /select_seat/B/. Legacy /A/ and /B/ redirect to the new locations. Root GitHub Pages source remains main /docs. Other project folders may be added alongside select_seat/.
+
+## B fixed zone experiment
+A remains unchanged. B adds only zones.css/zones.js. Its moving rectangle is hidden. Seat position, size, selection rules and minimap show/hide timing are shared with A. Zones split at persistent physical aisle gaps (coordinate gap > 1.5 times seat pitch), then balance groups around 4 columns/rows instead of forcing exactly 16 seats or a thin leftover zone. Current layout: 5 column groups by 4 row groups, 20 zones. Muted cyan, blue, olive, orange and rose hues vary in lightness by row. Exact same zone membership/color maps to mini seats by seatuniqno, with independently measured coordinates; no moving viewport synchronization. Zone overlays are behind seats/dots, pointer-events:none, aria-hidden, and do not add controls. Original selected purple and disabled gray remain untouched.
