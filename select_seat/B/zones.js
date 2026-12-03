@@ -28,10 +28,23 @@
   }
   function zonePalette(row,column){
     const colored=(row+column)%2===0,hue=[190,245,95,45,350][column%5];
-    return colored?{
-      colored,fill:`oklch(0.34 0.055 ${hue})`,edge:`oklch(0.60 0.065 ${hue} / .9)`,
-      seatFill:`oklch(0.43 0.065 ${hue})`,accent:`oklch(0.76 0.10 ${hue})`,miniFill:`oklch(0.76 0.10 ${hue})`
-    }:{colored,fill:'rgba(255,255,255,.015)',edge:'rgba(255,255,255,.16)',seatFill:'#4c4c4c',accent:'transparent',miniFill:'#ddd'};
+    return colored ? {
+      // 진한 칸
+      colored,
+      fill:`oklch(0.34 0.055 ${hue})`,
+      edge:`oklch(0.60 0.065 ${hue} / .9)`,
+      seatFill:`oklch(0.43 0.065 ${hue})`,
+      accent:`oklch(0.76 0.10 ${hue})`,
+      miniFill:`oklch(0.76 0.10 ${hue})`
+    } : {
+      // 옅은 칸
+      colored,
+      fill:`oklch(0.28 0.025 ${hue})`,
+      edge:`oklch(0.45 0.03 ${hue} / .5)`,
+      seatFill:`oklch(0.40 0.03 ${hue})`,
+      accent:'transparent',
+      miniFill:`oklch(0.72 0.04 ${hue})`
+    };
   }
   if(typeof module!=='undefined')module.exports={partitions,buildZones,zonePalette};
   if(typeof document==='undefined')return;
