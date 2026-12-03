@@ -11,7 +11,5 @@
 #seat_area button.seat-condition[data-zone-id]:enabled:not(.local-selected){background:var(--zone-seat-fill)!important}
 #seat_area button.seat-condition[data-zone-id]:enabled:not(.local-selected)::after{border-color:var(--zone-seat-edge)!important}
 #seat_area button.seat-condition[data-zone-id]:enabled:not(.local-selected) .num{color:var(--zone-label-color)!important}
-#seat_area button.seat-condition.local-selected::before,
-#seat_area button.seat-condition[data-zone-tone="quiet"]::before,
-#seat_area button.seat-condition:disabled::before{display:none}
 #mini_area .seat[data-zone-id]:not(.zone-unavailable):not(.local-selected):not(.finish):not(.finsh):not(.disabled){background:var(--zone-mini-fill)!important}
+#mini_area .seat.zone-unavailable:not(.local-selected){background:#141414!important}
