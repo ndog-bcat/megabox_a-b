@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="375" height="812" viewBox="0 0 375 812"><title>폰 고정 UI (헤더 + 하단 패널)</title>
+<g id="헤더"><rect width="375" height="55" fill="#ffffff"/><path id="뒤로" d="M30 16 L19 27.5 L30 39" fill="none" stroke="#111111" stroke-width="1.5"/><text x="187.5" y="34" text-anchor="middle" font-family="Spoqa Han Sans Neo, Noto Sans KR, sans-serif" font-size="18" fill="#111111">12.18(금) 13:40</text></g>
+<g id="하단 패널"><path d="M0 588 Q0 568 20 568 L355 568 Q375 568 375 588 L375 812 L0 812 Z" fill="#ffffff"/>
+<text x="20" y="608" font-family="Spoqa Han Sans Neo, Noto Sans KR, sans-serif" font-size="16" font-weight="700" fill="#111111" letter-spacing="-0.5">듄: 파트 3</text>
+<text x="20" y="630" font-family="Spoqa Han Sans Neo, Noto Sans KR, sans-serif" font-size="12" fill="#555555" letter-spacing="-0.5">상암월드컵경기장 DOLBY VISION+ATMOS</text>
+<rect x="20" y="646" width="335" height="1" fill="#e5e5e5"/>
+<text x="20" y="679" font-family="Spoqa Han Sans Neo, Noto Sans KR, sans-serif" font-size="14" fill="#111111">성인2</text>
+<rect x="59.5" y="659.5" width="59" height="29" rx="4" fill="#ffffff" stroke="#cccccc"/><text x="89" y="679" text-anchor="middle" font-family="Spoqa Han Sans Neo, Noto Sans KR, sans-serif" font-size="12" fill="#333333">인원변경</text>
+<text x="355" y="680" text-anchor="end" font-family="Spoqa Han Sans Neo, Noto Sans KR, sans-serif" font-size="16" font-weight="700" fill="#111111">0원</text>
+<defs><linearGradient id="banner" x1="0" x2="1"><stop offset="0" stop-color="#f3d7ff"/><stop offset="1" stop-color="#c79cf2"/></linearGradient></defs>
+<rect id="배너" x="20" y="700" width="335" height="30" rx="6" fill="url(#banner)"/>
+<rect id="결제하기" x="20" y="750" width="335" height="54" rx="8" fill="#cccccc"/><text x="187.5" y="782" text-anchor="middle" font-family="Spoqa Han Sans Neo, Noto Sans KR, sans-serif" font-size="16" font-weight="700" fill="#ffffff">결제하기</text></g></svg>
