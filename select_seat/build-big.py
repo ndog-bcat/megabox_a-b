@@ -44,7 +44,7 @@ for base,version in [('A','A_big'),('B','B_big')]:
     page=page.replace('<title>좌석 선택 연구</title>',f'<title>{version} — {html.escape(title)}</title>')
     # The app has no top-right refresh; keep the element (interactions.js binds it) but hide it.
     page=page.replace('<button id="reset" aria-label="좌석 초기화">↻</button>','<button id="reset" aria-hidden="true" tabindex="-1" style="visibility:hidden">↻</button>')
-    page=page.replace('zones.css?v=9','zones.css?v=10').replace('zones.js?v=6','zones.js?v=7')
+    page=page.replace('zones.css?v=9','zones.css?v=10').replace('zones.js?v=6','zones.js?v=8')
     # Full current CSS carries the large hall's occupied-seat artwork and screen/exit rules.
     (out/'original.css').write_text(css,encoding='utf-8')
     (out/'index.html').write_text(page,encoding='utf-8')

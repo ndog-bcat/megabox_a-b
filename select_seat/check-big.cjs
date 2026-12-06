@@ -29,7 +29,7 @@ for(const version of ['A_big','B_big']){
 }
 for(const name of ['interactions.js','app.js','app.css','mobile.css']){assert(fs.readFileSync(`A_big/${name}`).equals(fs.readFileSync(`A/${name}`)));assert(fs.readFileSync(`A_big/${name}`).equals(fs.readFileSync(`B_big/${name}`)));}
 {
- const {buildZones,segments,parseOptions,zonePalette,gridAxis}=require('./B_big/zones.js');
+ const {buildZones,segments,parseOptions,zonePalette,gridAxis,centerLines}=require('./B_big/zones.js');
  const html=fs.readFileSync('B_big/index.html','utf8');
  const seats=[...html.matchAll(/<button\b[^>]*class="seat-condition[^>]*>/g)].map(m=>({x:+m[0].match(/left:\s*([\d.]+)/)[1],y:+m[0].match(/top:\s*([\d.]+)/)[1]}));
  const zones=buildZones(seats),px=gridAxis(seats,'x').pitch,py=gridAxis(seats,'y').pitch;
@@ -37,10 +37,10 @@ for(const name of ['interactions.js','app.js','app.css','mobile.css']){assert(fs
  for(const aisle of [238,714])assert(rects.every(r=>!(r.x<aisle+15&&r.x+r.width>aisle+15)),`aisle x=${aisle} stays uncolored`);
  seats.forEach(s=>assert(rects.some(r=>s.x>=r.x&&s.x+30<=r.x+r.width&&s.y>=r.y&&s.y+30<=r.y+r.height)),'every seat inside a colored segment');
  const cols=q=>parseOptions(q,7).columns;
- assert.equal(cols(''),null);assert.deepEqual(cols('?cols=mid'),[3]);assert.deepEqual(cols('?cols=mid3'),[2,3,4]);assert.deepEqual(cols('?cols=3-5'),[2,3,4]);assert.deepEqual(cols('?cols=2,6'),[1,5]);assert.equal(cols('?cols=x'),null);
+ assert.equal(cols(''),null);assert.deepEqual(cols('?cols=mid'),[3]);{const o=parseOptions('?cols=mid3',7);assert.equal(o.mode,'lines');assert.equal(o.lines,3);assert.deepEqual(centerLines(seats,3),[442,476,510]);assert.equal(parseOptions('?cols=lines2',7).lines,2);}assert.deepEqual(cols('?cols=3-5'),[2,3,4]);assert.deepEqual(cols('?cols=2,6'),[1,5]);assert.equal(cols('?cols=x'),null);
  assert.equal(parseOptions('',7).label,'#999');assert.equal(parseOptions('?label=bbb',7).label,'#bbb');assert.equal(parseOptions('?label=red',7).label,'#999');
  const mid=parseOptions('?cols=mid',7);assert(zones.every(z=>(zonePalette(z.row,z.column,mid)!==null)===(z.column===3)));
  assert(zones.filter(z=>z.column===3).every(z=>zonePalette(z.row,z.column,mid).colored),'middle column is one tone front to back');
  const css=fs.readFileSync('B_big/zones.css','utf8');assert(css.includes('#mini_area .fixed-zone{border:0!important}'));assert(css.includes('var(--zone-label-gray'));
- console.log(`B_big feedback: ${rects.length} aisle-split zone rects, minimap grid off, one label gray, cols=all/mid/mid3/list options PASS`);
+ console.log(`B_big feedback: ${rects.length} aisle-split zone rects, minimap grid off, one label gray, cols=all/mid/list, mid3 = 3 center seat lines PASS`);
 }

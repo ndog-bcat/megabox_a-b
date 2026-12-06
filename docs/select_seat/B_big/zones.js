@@ -4,7 +4,7 @@
    - minimap zones have no grid lines (zones.css)
    - every enabled seat number uses one gray
    URL options for comparing in the meeting:
-   - ?cols=all (default checkerboard) | mid (middle column) | mid3 (middle three) | 1-based list such as 3-5 or 2,4
+   - ?cols=all (default checkerboard) | mid (middle zone column) | mid3 (three seat lines at the hall center) | lines1-9 | 1-based zone-column list such as 3-5 or 2,4
    - ?label=999 (seat number gray as hex, without #) */
 (function(){
   function partitions(values, target=4){
@@ -51,7 +51,8 @@
     const center=Math.floor((columnCount-1)/2);
     let columns=null;
     if(raw==='mid')columns=[center];
-    else if(raw==='mid3')columns=[center-1,center,center+1];
+    else if(raw==='mid3')return {mode:'lines',columns:null,lines:3,label:labelOf(params)};
+    else if(/^lines?\d$/.test(raw))return {mode:'lines',columns:null,lines:Math.max(1,+raw.slice(-1)),label:labelOf(params)};
     else if(raw!=='all'){
       columns=raw.split(',').flatMap(part=>{
         const m=part.trim().match(/^(\d+)(?:-(\d+))?$/);if(!m)return [];
@@ -59,8 +60,16 @@
       }).filter(c=>c>=0&&c<columnCount);
       if(!columns.length)columns=null;
     }
+    return {mode:columns?'columns':'checker',columns,label:labelOf(params)};
+  }
+  function labelOf(params){
     const label=(params.get('label')||'').trim().replace(/^#/,'');
-    return {mode:columns?'columns':'checker',columns,label:/^[0-9a-f]{3}([0-9a-f]{3})?$/i.test(label)?'#'+label:'#999'};
+    return /^[0-9a-f]{3}([0-9a-f]{3})?$/i.test(label)?'#'+label:'#999';
+  }
+  // The n seat lines (x positions) closest to the hall's horizontal center.
+  function centerLines(seats,n){
+    const xs=[...new Set(seats.map(s=>s.x))].sort((a,b)=>a-b),mid=(xs[0]+xs.at(-1))/2;
+    return xs.map((x,i)=>({x,i,d:Math.abs(x-mid)})).sort((a,b)=>a.d-b.d||a.i-b.i).slice(0,n).map(o=>o.x).sort((a,b)=>a-b);
   }
   function zonePalette(row,column,options={mode:'checker'}){
     const hue=[190,245,95,45,350][column%5];
@@ -84,7 +93,7 @@
       miniFill:`oklch(0.72 0.04 ${hue})`
     };
   }
-  if(typeof module!=='undefined')module.exports={partitions,buildZones,segments,parseOptions,zonePalette,gridAxis};
+  if(typeof module!=='undefined')module.exports={partitions,buildZones,segments,parseOptions,zonePalette,gridAxis,centerLines};
   if(typeof document==='undefined')return;
   const area=document.getElementById('seat_area'),miniArea=document.getElementById('mini_area');
   const controls=[...area.querySelectorAll('button.seat-condition')];
@@ -121,8 +130,13 @@
     element.style.setProperty('--zone-seat-accent',palette.accent);
     element.style.setProperty('--zone-mini-fill',palette.miniFill);
   }
-  zones.forEach(zone=>{
-    const palette=zonePalette(zone.row,zone.column,options);
+  // ?cols=mid3 / lines3: color only the three seat lines at the hall center, one tone, as a single strip.
+  const painted=options.mode==='lines'?(()=>{
+    const xs=centerLines(seats,options.lines);
+    return [{id:'center-lines',row:0,column:3,seats:seats.filter(s=>xs.includes(s.x)),palette:zonePalette(0,3,{mode:'columns',columns:[3]})}];
+  })():zones;
+  painted.forEach(zone=>{
+    const palette=zone.palette||zonePalette(zone.row,zone.column,options);
     if(!palette)return; // uncolored column: keep the original seat look
     segments(zone,px,py).forEach(b=>{
       rect(mainLayer,zone,palette,b);
