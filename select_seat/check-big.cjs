@@ -9,7 +9,9 @@ for(const version of ['A_big','B_big']){
  const dots=[...html.matchAll(/<div\b[^>]*seatuniqno="[^>]*>/g)].map(m=>new El(attrs(m[0])));
  assert.equal(bs.length,342);assert.equal(dots.length,342);assert.equal((html.match(/class="iconset exit /g)||[]).length,3);
  assert.equal(bs.filter(b=>b.a.class.includes('finish')).length,78);
- original.forEach((s,i)=>{for(const k of ['seatuniqno','rownm','seatno','seatclasscd'])assert.equal(bs[i].a[k],s[k]);assert.equal(bs[i].a.style.replace('https://img.megabox.co.kr',''),s.style);});
+ original.forEach((s,i)=>{for(const k of ['seatuniqno','rownm','seatno','seatclasscd'])assert.equal(bs[i].a[k],s[k]);assert.equal(bs[i].a.style,s.style.replace(/--seat-bg:\s*url\([^)]*\);?/,'').trim());});
+ assert(!html.includes('--seat-bg'),'Dune event sold-seat image removed');
+ assert(/<button id="reset"[^>]*visibility:hidden/.test(html),'Web-only refresh button hidden');
  for(const text of ['듄: 파트 3','상암월드컵경기장 DOLBY VISION+ATMOS','12.18(금) 13:40'])assert(html.includes(text));
  const mini=new El(attrs(html.match(/<div class="seat-mini-view[^>]*>/)[0]));mini.querySelectorAll=()=>dots;
  ids.mini_guide_line=new El(attrs(html.match(/<div id="mini_guide_line"[^>]*>/)[0]));
@@ -26,4 +28,19 @@ for(const version of ['A_big','B_big']){
  console.log(`${version}: captured 342 seats/3 exits/78 sold; metadata, 5-person batches, single cancellation, reset, miniature marks/guide and ${zones.length} zones PASS`);
 }
 for(const name of ['interactions.js','app.js','app.css','mobile.css']){assert(fs.readFileSync(`A_big/${name}`).equals(fs.readFileSync(`A/${name}`)));assert(fs.readFileSync(`A_big/${name}`).equals(fs.readFileSync(`B_big/${name}`)));}
-assert(fs.readFileSync('B_big/zones.js').equals(fs.readFileSync('B/zones.js')));
+{
+ const {buildZones,segments,parseOptions,zonePalette,gridAxis}=require('./B_big/zones.js');
+ const html=fs.readFileSync('B_big/index.html','utf8');
+ const seats=[...html.matchAll(/<button\b[^>]*class="seat-condition[^>]*>/g)].map(m=>({x:+m[0].match(/left:\s*([\d.]+)/)[1],y:+m[0].match(/top:\s*([\d.]+)/)[1]}));
+ const zones=buildZones(seats),px=gridAxis(seats,'x').pitch,py=gridAxis(seats,'y').pitch;
+ const rects=zones.flatMap(z=>segments(z,px,py));
+ for(const aisle of [238,714])assert(rects.every(r=>!(r.x<aisle+15&&r.x+r.width>aisle+15)),`aisle x=${aisle} stays uncolored`);
+ seats.forEach(s=>assert(rects.some(r=>s.x>=r.x&&s.x+30<=r.x+r.width&&s.y>=r.y&&s.y+30<=r.y+r.height)),'every seat inside a colored segment');
+ const cols=q=>parseOptions(q,7).columns;
+ assert.equal(cols(''),null);assert.deepEqual(cols('?cols=mid'),[3]);assert.deepEqual(cols('?cols=mid3'),[2,3,4]);assert.deepEqual(cols('?cols=3-5'),[2,3,4]);assert.deepEqual(cols('?cols=2,6'),[1,5]);assert.equal(cols('?cols=x'),null);
+ assert.equal(parseOptions('',7).label,'#999');assert.equal(parseOptions('?label=bbb',7).label,'#bbb');assert.equal(parseOptions('?label=red',7).label,'#999');
+ const mid=parseOptions('?cols=mid',7);assert(zones.every(z=>(zonePalette(z.row,z.column,mid)!==null)===(z.column===3)));
+ assert(zones.filter(z=>z.column===3).every(z=>zonePalette(z.row,z.column,mid).colored),'middle column is one tone front to back');
+ const css=fs.readFileSync('B_big/zones.css','utf8');assert(css.includes('#mini_area .fixed-zone{border:0!important}'));assert(css.includes('var(--zone-label-gray'));
+ console.log(`B_big feedback: ${rects.length} aisle-split zone rects, minimap grid off, one label gray, cols=all/mid/mid3/list options PASS`);
+}

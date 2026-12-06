@@ -11,11 +11,11 @@
 - A는 기준, B는 향후 수정용. 이번 원본 동작 보완은 **A와 B 모두 동일 적용**하라는 명시적 요청이 있었습니다.
 - 저장소: https://github.com/ndog-bcat/megabox_a-b
 - Pages: main 브랜치의 /docs. A 주소는 https://ndog-bcat.github.io/megabox_a-b/select_seat/A/ , B는 /select_seat/B/ . 현재 배포 커밋 반영 여부는 응답으로 확인하세요.
-- 로컬 A/, B/가 편집 기준입니다. github-publish/는 실제 Git 체크아웃입니다. 두 경로를 혼동하지 마세요.
-- A와 B 각각 index.html, interactions.js, app.js, app.css, mobile.css, minimap.css, original.css 7개 실행 파일.
-- 실제 로드되는 스크립트는 interactions.js?v=9. app.js는 같은 내용의 호환 사본. 동시에 로드하지 마세요.
-- 수정 후 python sync-site.py로 docs/select_seat/A 및 docs/select_seat/B에 동기화. git 체크아웃에도 수정 파일을 복사하여 커밋/푸시합니다.
-- prepare-versions.py와 update-seat-ui.py는 최초 생성용으로 반복 실행하면 변경을 덮어쓸 수 있습니다.
+- select_seat/의 A/, B/, A_big/, B_big/이 편집 기준입니다. docs/select_seat/는 배포용 사본이므로 직접 고치지 마세요.
+- 각 버전은 index.html, interactions.js, app.js, app.css, mobile.css, minimap.css, original.css 7개 실행 파일. B/B_big은 zones.js, zones.css를 추가로 가집니다.
+- 실제 로드되는 스크립트는 interactions.js?v=11(현재 기준, JS/CSS 수정 시 index.html의 ?v= 번호를 올리세요). app.js는 같은 내용의 호환 사본. 동시에 로드하지 마세요.
+- 수정 후 저장소 루트에서 python select_seat/sync-site.py로 docs/select_seat/(A, B, A_big, B_big, index.html)에 동기화. 커밋/푸시는 사용자가 직접 합니다.
+- build-big.py는 A/B와 big-reference/capture.json으로 A_big/B_big을 다시 만듭니다. 실행하면 A_big/B_big에 직접 한 수정은 덮어써집니다.
 
 ## 최신 동작
 
@@ -43,7 +43,7 @@
 
 ## 확보 자료
 
-- megabox-reference/ 및 로컬 A/reference/, B/reference/: 추출 HTML/CSS, 인라인 원본 JS, 좌석 속성, 미니맵.
+- 소형관 원본 추출 자료(megabox-reference/, A/reference/, B/reference/)는 이 저장소에 포함되어 있지 않습니다. 대형관 자료는 big-reference/capture.json에 있습니다.
 - 원본 인라인 JS는 참고 보관용이며 실행하지 않음. 외부 공통 JS 전체 본문 미수집.
 - 배포에는 실행 파일만 포함. raw capture와 SDK를 공개할 필요 없음.
 
@@ -53,7 +53,7 @@
 - node check-seat-flow.cjs: A/B 210석, 쌍/단일/홀수 선택, 기존 선택 유지 경고, 확인/취소 초기화, 0명 비활성, 네 인원 카운터, 미니맵 마킹·스크롤 및 A/B 파일 동일성 통과. 모의 DOM 검사입니다.
 - in-app browser 360×740 실제 렌더링 확인: G12 클릭→G11/G12 동시 선택, computed color rgb(132,71,255), 미니맵 2개 마킹, 다른 좌석 클릭 시 alert, 인원변경 패널 표시.
 - 이전 실제 브라우저 검사에서 초기화 후 0명·버튼 비활성 확인. 최신 수정은 추가 인원 안내 alert와 자동 패널 열기를 제거했고 회귀 검사에서 확인.
-- 이전 check-ui.cjs는 초기 단일 선택 버전 전용이므로 최신 검증에는 사용하지 마세요.
+- node check-adjacent.cjs(인접 쌍 규칙), node check-zones.cjs(B 4×4 구역), node check-big.cjs(대형관)도 함께 실행합니다.
 - 실제 갤럭시 터치 및 최종 화면 비율은 사용자 기기 확인이 남아 있습니다. 전 상호작용 완전 복제라고 설명하지 마세요.
 
 ## 로컬 서버
@@ -70,7 +70,7 @@ USB reverse는 승인 거절되어 설정하지 않았습니다. Pages는 USB나
 - 이동 x=scrollLeft/3,y=scrollTop/3. 각 축이 (바깥 미니맵 크기−틀 크기) 이하인 경우에만 위치 갱신. 초과하면 마지막 위치 유지. 별도 easing/transition/속도계수 없음.
 - CSS width/height 값을 그대로 사용. border가 포함된 offsetWidth를 써서 경계를 달리 계산하지 않음. 숨김 상태의 clientWidth=0에도 영향받지 않음.
 - 700ms 후 숨김 및 선택 좌석 보라색 마킹은 유지.
-- 원본 참고: 로컬 A/reference/minimap-source.js. 화면 확대율에 맞춰 새로 설계한 정확한 viewport 축척 사각형이 아니라 원본 사이트 산식을 재현한 것.
+- 원본 참고: A/reference/minimap-source.js(저장소에 미포함). 화면 확대율에 맞춰 새로 설계한 정확한 viewport 축척 사각형이 아니라 원본 사이트 산식을 재현한 것.
 
 최신 초기화 동작: confirm 확인 후 좌석/인원만 0으로 초기화. 안내 alert 없음. 메인 화면이면 메인 유지, 인원 패널 안이면 패널 유지. 취소는 전체 상태 보존.
 
@@ -92,7 +92,7 @@ Original 244px target height (safe area extra as needed): heading 78px, people/p
 ## Repository organization
 All seat source files now live under select_seat/. Run node check-seat-flow.cjs from that folder. Run python select_seat/sync-site.py from the repository root to publish only this experiment to docs/select_seat/. Root docs/index.html is the multi-project hub. Public seat links use /megabox_a-b/select_seat/A/ and /select_seat/B/. Legacy /A/ and /B/ redirect to the new locations. Root GitHub Pages source remains main /docs. Other project folders may be added alongside select_seat/.
 
-## B fixed zone experiment
+## B fixed zone experiment (zone partition superseded by "Latest B grid change" below)
 A remains unchanged. B adds only zones.css/zones.js. Its moving rectangle is hidden. Seat position, size, selection rules and minimap show/hide timing are shared with A. Zones split at persistent physical aisle gaps (coordinate gap > 1.5 times seat pitch), then balance groups around 4 columns/rows instead of forcing exactly 16 seats or a thin leftover zone. Current layout: 5 column groups by 4 row groups, 20 zones. Muted cyan, blue, olive, orange and rose hues vary in lightness by row. Exact same zone membership/color maps to mini seats by seatuniqno, with independently measured coordinates; no moving viewport synchronization. Zone overlays are behind seats/dots, pointer-events:none, aria-hidden, and do not add controls. Original selected purple and disabled gray remain untouched.
 
 ## B seat-level zone color reinforcement
@@ -121,3 +121,14 @@ A_big and B_big are independent folders; original A/B remain unchanged. Source: 
 Original large minimap is 218.6×150.6px, inner area 203.6×135.6px, viewport guide 81.44×67.8px. These differ from the small hall; do not overwrite with the small hall constants. Existing interaction code reads the captured inline sizes. A_big shows the original moving guide and B_big hides it. B_big reuses the user's current B palette and 4×4 physical-cell checkerboard, yielding 28 zones. No zoom controls or additional functions added. Selection/reset/payment simulation and bottom-sheet proportions remain the established A/B behavior; initial people stay 2 for consistency (source screenshot was adult5), and prices remain examples. Actual booking/payment is not connected. People sheet retains the existing four categories rather than claiming to reproduce every original hall-specific fare option.
 
 `big-reference/capture.json` is a sanitized read-only reference: no original scripts/hidden inputs/event handlers, only layout/CSS and original minimap algorithm excerpts. `build-big.py` generates the large variants from this capture and current A/B files; `check-big.cjs` checks original coordinates/metadata, 342 dots, independent five-person cancellation, reset and large minimap dimensions. `sync-site.py` also copies A_big/B_big to docs/select_seat/. Run checks from select_seat; do not run git commit/push or verify deployed Pages for the user. User explicitly handles commit/push/deployment checks themselves.
+
+## Team feedback 2026-12-06 (large hall only)
+Applied to A_big/B_big only; small A/B unchanged.
+- Web-only top-right refresh (#reset) is hidden with visibility:hidden (interactions.js still binds it, so the element stays). The app being tested has no such button. People-sheet reset unchanged.
+- Dune event `--seat-bg` artwork removed from all seat buttons. Sold seats now render exactly like the small hall (captured `button[disabled]` gray rgb(204,204,204), number hidden). Selected seats were always the same purple in both halls.
+- B_big minimap: zone rectangles keep their fill but have no border. Seat view keeps borders.
+- B_big seat numbers: every enabled, unselected seat uses one gray, `--zone-label-gray` (default #999). Selected white and disabled states untouched.
+- B_big aisles: zone fills are drawn per aisle-separated segment (gap > 1.5 pitch), so aisle cells keep the original background. Large hall aisles are at x=238 and x=714; 28 zones become 32 rectangles.
+- URL options (B_big only): `?cols=all` default checkerboard; `mid` = middle zone column (4th of 7), `mid3` = columns 3–5, or explicit 1-based `3-5` / `2,4`. In column mode the chosen columns are one colored tone front to back (user chose no row alternation); other columns render with the original seat look and plain mini dots. `?label=hex` overrides the number gray.
+- B_big/zones.js and zones.css now diverge from B; build-big.py no longer overwrites them and also strips `--seat-bg` and hides #reset. check-big.cjs covers all of the above.
+- Python is not installed on the user's PC (only the Store alias); sync was done with a file copy. Item 7 (Figma) was not pursued; URL options replace it for live comparison.

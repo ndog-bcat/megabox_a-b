@@ -1,4 +1,11 @@
-/* Fixed visual zones only. No selection, scroll, pricing or input behavior changes. */
+/* Fixed visual zones only. No selection, scroll, pricing or input behavior changes.
+   Large-hall feedback version (2026-12-06):
+   - zone colors are drawn per aisle-separated segment, so aisles keep the original background
+   - minimap zones have no grid lines (zones.css)
+   - every enabled seat number uses one gray
+   URL options for comparing in the meeting:
+   - ?cols=all (default checkerboard) | mid (middle column) | mid3 (middle three) | 1-based list such as 3-5 or 2,4
+   - ?label=999 (seat number gray as hex, without #) */
 (function(){
   function partitions(values, target=4){
     const sorted=[...new Set(values)].sort((a,b)=>a-b);
@@ -12,13 +19,13 @@
       let offset=0;return Array.from({length:count},(_,i)=>{const chunk=items.slice(offset,offset+size+(i<extra?1:0));offset+=chunk.length;return chunk;});
     });
   }
+  function gridAxis(seats,key){
+    const values=[...new Set(seats.map(s=>s[key]))].sort((a,b)=>a-b);
+    const pitch=Math.min(...values.slice(1).map((v,i)=>v-values[i]));
+    return {start:values[0],pitch,cells:Math.round((values.at(-1)-values[0])/pitch)+1};
+  }
   function buildZones(seats){
-    const axis=key=>{
-      const values=[...new Set(seats.map(s=>s[key]))].sort((a,b)=>a-b);
-      const pitch=Math.min(...values.slice(1).map((v,i)=>v-values[i]));
-      return {start:values[0],pitch,cells:Math.round((values.at(-1)-values[0])/pitch)+1};
-    };
-    const x=axis('x'),y=axis('y');
+    const x=gridAxis(seats,'x'),y=gridAxis(seats,'y');
     return Array.from({length:Math.ceil(y.cells/4)},(_,r)=>Array.from({length:Math.ceil(x.cells/4)},(_,c)=>({
       id:`${r+1}-${c+1}`,row:r,column:c,
       x:x.start+c*4*x.pitch-(x.pitch-30)/2,y:y.start+r*4*y.pitch-(y.pitch-30)/2,
@@ -26,8 +33,39 @@
       seats:seats.filter(s=>Math.floor(Math.round((s.x-x.start)/x.pitch)/4)===c&&Math.floor(Math.round((s.y-y.start)/y.pitch)/4)===r)
     }))).flat();
   }
-  function zonePalette(row,column){
-    const colored=(row+column)%2===0,hue=[190,245,95,45,350][column%5];
+  // Split a zone's seats at aisle gaps (> 1.5 pitch) and return one rectangle per seated segment.
+  function segments(zone,pitchX,pitchY){
+    const runs=(values,pitch)=>{
+      const sorted=[...new Set(values)].sort((a,b)=>a-b),out=[];
+      sorted.forEach((v,i)=>{if(!i||v-sorted[i-1]>pitch*1.5)out.push([]);out.at(-1).push(v);});
+      return out;
+    };
+    const xr=runs(zone.seats.map(s=>s.x),pitchX),yr=runs(zone.seats.map(s=>s.y),pitchY);
+    return xr.flatMap(xs=>yr.flatMap(ys=>{
+      if(!zone.seats.some(s=>xs.includes(s.x)&&ys.includes(s.y)))return [];
+      return [{x:xs[0]-(pitchX-30)/2,y:ys[0]-(pitchY-30)/2,width:xs.at(-1)-xs[0]+pitchX,height:ys.at(-1)-ys[0]+pitchY}];
+    }));
+  }
+  function parseOptions(search,columnCount){
+    const params=new URLSearchParams(search||''),raw=(params.get('cols')||'all').trim().toLowerCase();
+    const center=Math.floor((columnCount-1)/2);
+    let columns=null;
+    if(raw==='mid')columns=[center];
+    else if(raw==='mid3')columns=[center-1,center,center+1];
+    else if(raw!=='all'){
+      columns=raw.split(',').flatMap(part=>{
+        const m=part.trim().match(/^(\d+)(?:-(\d+))?$/);if(!m)return [];
+        const a=+m[1],b=m[2]?+m[2]:a;return Array.from({length:Math.abs(b-a)+1},(_,i)=>Math.min(a,b)+i-1);
+      }).filter(c=>c>=0&&c<columnCount);
+      if(!columns.length)columns=null;
+    }
+    const label=(params.get('label')||'').trim().replace(/^#/,'');
+    return {mode:columns?'columns':'checker',columns,label:/^[0-9a-f]{3}([0-9a-f]{3})?$/i.test(label)?'#'+label:'#999'};
+  }
+  function zonePalette(row,column,options={mode:'checker'}){
+    const hue=[190,245,95,45,350][column%5];
+    const colored=options.mode==='columns'?true:(row+column)%2===0;
+    if(options.mode==='columns'&&!options.columns.includes(column))return null;
     return colored ? {
       // 진한 칸 (0.43 배경 위에서 붕 뜨지 않고 차분하게 읽히는 밝기)
       colored,
@@ -35,8 +73,7 @@
       edge:`oklch(0.60 0.065 ${hue} / .9)`,
       seatFill:`oklch(0.43 0.065 ${hue})`,
       accent:`oklch(0.76 0.10 ${hue})`,
-      miniFill:`oklch(0.76 0.10 ${hue})`,
-      label:`oklch(0.70 0.03 ${hue})`
+      miniFill:`oklch(0.76 0.10 ${hue})`
     } : {
       // 옅은 칸 (0.30 배경 위로 살짝만 드러나는 어둡고 탁한 톤)
       colored,
@@ -44,11 +81,10 @@
       edge:`oklch(0.45 0.03 ${hue} / .5)`,
       seatFill:`oklch(0.30 0.03 ${hue})`,
       accent:'transparent',
-      miniFill:`oklch(0.72 0.04 ${hue})`,
-      label:`oklch(0.50 0.015 ${hue})`
+      miniFill:`oklch(0.72 0.04 ${hue})`
     };
   }
-  if(typeof module!=='undefined')module.exports={partitions,buildZones,zonePalette};
+  if(typeof module!=='undefined')module.exports={partitions,buildZones,segments,parseOptions,zonePalette,gridAxis};
   if(typeof document==='undefined')return;
   const area=document.getElementById('seat_area'),miniArea=document.getElementById('mini_area');
   const controls=[...area.querySelectorAll('button.seat-condition')];
@@ -56,7 +92,10 @@
   const seats=controls.map(b=>({id:b.getAttribute('seatuniqno'),x:parseFloat(b.style.left),y:parseFloat(b.style.top),width:parseFloat(b.style.width)||30,height:30,element:b}));
   const miniById=new Map(dots.map(d=>[d.getAttribute('seatuniqno'),d]));
   const zones=buildZones(seats);
-  // Regular four-cell zones include empty seats and aisles in the coordinate grid.
+  const options=parseOptions(location.search,Math.max(...zones.map(z=>z.column))+1);
+  document.documentElement.style.setProperty('--zone-label-gray',options.label);
+  document.documentElement.dataset.zoneMode=options.mode;
+  const px=gridAxis(seats,'x').pitch,py=gridAxis(seats,'y').pitch;
   const mainLayer=document.createElement('div'),miniLayer=document.createElement('div');
   [mainLayer,miniLayer].forEach(layer=>{layer.className='fixed-zone-layer';layer.setAttribute('aria-hidden','true');});
   area.prepend(mainLayer);miniArea.prepend(miniLayer);
@@ -68,28 +107,31 @@
     return {scale,offset:a[1]-a[0]*scale};
   }
   const mx=miniatureAxis('x'),my=miniatureAxis('y');
-  function draw(layer,zone,items,bounds){
-    const rect=document.createElement('div');rect.className='fixed-zone';rect.dataset.zoneId=zone.id;
-    const palette=zonePalette(zone.row,zone.column);
-    rect.dataset.zoneTone=palette.colored?'color':'quiet';
-    Object.assign(rect.style,{left:bounds.x+'px',top:bounds.y+'px',width:bounds.width+'px',height:bounds.height+'px',background:palette.fill,borderColor:palette.edge});
-    layer.append(rect);
-    items.forEach(s=>{if(s.element){
-      s.element.dataset.zoneId=zone.id;
-      s.element.dataset.zoneTone=palette.colored?'color':'quiet';
-      s.element.style.setProperty('--zone-seat-fill',palette.seatFill);
-      s.element.style.setProperty('--zone-seat-edge',palette.edge);
-      s.element.style.setProperty('--zone-seat-accent',palette.accent);
-      s.element.style.setProperty('--zone-mini-fill',palette.miniFill);
-      s.element.style.setProperty('--zone-label-color',palette.label);
-    }});
+  function rect(layer,zone,palette,bounds){
+    const el=document.createElement('div');el.className='fixed-zone';el.dataset.zoneId=zone.id;
+    el.dataset.zoneTone=palette.colored?'color':'quiet';
+    Object.assign(el.style,{left:bounds.x+'px',top:bounds.y+'px',width:bounds.width+'px',height:bounds.height+'px',background:palette.fill,borderColor:palette.edge});
+    layer.append(el);
+  }
+  function tag(element,zone,palette){
+    element.dataset.zoneId=zone.id;
+    element.dataset.zoneTone=palette.colored?'color':'quiet';
+    element.style.setProperty('--zone-seat-fill',palette.seatFill);
+    element.style.setProperty('--zone-seat-edge',palette.edge);
+    element.style.setProperty('--zone-seat-accent',palette.accent);
+    element.style.setProperty('--zone-mini-fill',palette.miniFill);
   }
   zones.forEach(zone=>{
-    draw(mainLayer,zone,zone.seats,zone);
-    const miniature=zone.seats.flatMap(s=>{
-      const d=miniById.get(s.id);return d?[{x:parseFloat(d.style.left),y:parseFloat(d.style.top),width:parseFloat(d.style.width)||4,height:parseFloat(d.style.height)||4,element:d}]:[];
+    const palette=zonePalette(zone.row,zone.column,options);
+    if(!palette)return; // uncolored column: keep the original seat look
+    segments(zone,px,py).forEach(b=>{
+      rect(mainLayer,zone,palette,b);
+      rect(miniLayer,zone,palette,{x:b.x*mx.scale+mx.offset,y:b.y*my.scale+my.offset,width:b.width*mx.scale,height:b.height*my.scale});
     });
-    draw(miniLayer,zone,miniature,{x:zone.x*mx.scale+mx.offset,y:zone.y*my.scale+my.offset,width:zone.width*mx.scale,height:zone.height*my.scale});
+    zone.seats.forEach(s=>{
+      tag(s.element,zone,palette);
+      const d=miniById.get(s.id);if(d)tag(d,zone,palette);
+    });
   });
   // Match each miniature's availability to its source seat, including the last-person rule.
   function syncAvailability(){controls.forEach(b=>{

@@ -6,9 +6,9 @@
 - [B 수정용 버전](https://ndog-bcat.github.io/megabox_a-b/select_seat/B/)
 - [구현 범위·인수인계](AGENT_HANDOFF.md)
 
-수정할 파일은 A/, B/입니다. `python sync-site.py`를 실행하면 배포 파일이 저장소 루트의 docs/select_seat/에 반영됩니다. 다른 프로젝트의 배포 폴더는 건드리지 않습니다.
+수정할 파일은 A/, B/, A_big/, B_big/입니다. `python sync-site.py`를 실행하면 배포 파일이 저장소 루트의 docs/select_seat/에 반영됩니다. 다른 프로젝트의 배포 폴더는 건드리지 않습니다. JS/CSS를 고치면 각 index.html의 `?v=` 번호를 올려 캐시를 갱신하세요.
 
-이 폴더에서 `node check-seat-flow.cjs`로 동작 검사합니다. 오래된 check-ui.cjs는 사용하지 않습니다.
+이 폴더에서 `node check-seat-flow.cjs`, `node check-adjacent.cjs`, `node check-zones.cjs`, `node check-big.cjs`로 동작 검사합니다.
 
 저장소 루트에서 `python -m http.server 8000 --directory docs` 실행 후 `/select_seat/`로 접속할 수 있습니다.
 ### 큰 관 버전
@@ -17,6 +17,13 @@
 - `B_big/`: 같은 큰 관에 B의 4×4칸 구역색 적용
 
 듄: 파트 3 · 상암월드컵경기장 DOLBY VISION+ATMOS · 12.18(금) 13:40. USB로 연결한 원본의 좌석 342개와 출입구 3개, 예약된 좌석 및 전체뷰 치수를 반영했습니다. 전체뷰 218.6×150.6px, 위치 틀 81.44×67.8px입니다. 기존 A/B는 유지합니다. 이미지와 폰트는 원본 외부 주소를 사용합니다. 금액과 인원변경은 기존 과제용 시뮬레이션이며 실제 예매에 연결되지 않습니다.
+
+#### 2026-12-06 회의 피드백 반영 (대형관만)
+
+- A_big/B_big: 앱에 없는 우측 상단 새로고침 버튼 숨김, 예매 좌석의 듄 이벤트 이미지 제거(소형관과 같은 회색)
+- B_big: 미니맵 구역 격자선 제거, 좌석 번호 회색 하나로 통일, 통로는 색 없이 원래 배경
+- B_big 주소 옵션으로 비교: `?cols=all`(기본 바둑판) / `?cols=mid`(가운데 1열, 앞뒤 한 색) / `?cols=mid3`(가운데 3열) / `?cols=3-5`, `?cols=2,4`(구역 열 직접 지정, 1부터). `&label=999`로 좌석 번호 회색 조절(# 없이 hex, 기본 999).
+- B_big/zones.js, zones.css는 이제 B와 다른 대형관 전용 파일입니다. build-big.py는 이 두 파일을 덮어쓰지 않습니다.
 
 로컬 검사: `cd select_seat` 후 `node check-big.cjs`. 배포용 폴더 동기화: 저장소 루트에서 `python select_seat/sync-site.py`. 커밋·push·배포 확인은 사용자가 직접 진행합니다.
 
