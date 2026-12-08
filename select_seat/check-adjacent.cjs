@@ -1,3 +1,4 @@
+process.chdir(require('path').join(__dirname,'../docs/select_seat'));
 const fs=require('fs'),vm=require('vm'),assert=require('assert');
 class El{constructor(a={}){this.a=a;this.style={};this.listeners={};this.open=false;this.offsetWidth=62;this.offsetHeight=58;const c=new Set((a.class||'').split(' '));this.classList={contains:x=>c.has(x),remove:(...xs)=>xs.forEach(x=>c.delete(x)),add:x=>c.add(x),toggle:(x,on)=>on?c.add(x):c.delete(x)};}getAttribute(k){return this.a[k]}setAttribute(k,v){this.a[k]=v}addEventListener(k,v){this.listeners[k]=v}showModal(){this.open=true}close(){this.open=false}getBoundingClientRect(){return{height:244}}}
 function fixture(version,available,people=2){

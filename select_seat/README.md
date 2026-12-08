@@ -1,14 +1,14 @@
 # 좌석 선택 UI — select_seat
 
-이 폴더가 좌석 선택 과제의 소스입니다. 다른 과제는 저장소 루트에 별도 폴더로 추가할 수 있습니다.
+이 폴더에는 좌석 선택 과제의 문서와 검사 스크립트만 있습니다. 페이지 파일은 저장소 루트의 `docs/select_seat/`(A, B, A_big, B_big, index.html) 한 곳에만 있고, 그 파일을 직접 고칩니다. 빌드·캡처 도구와 원본 캡처(build-big.py, capture-big.cjs, big-reference/, sync-site.py)는 2026-12-08에 지웠습니다. 필요하면 커밋 `9fe9a2b`에서 되살릴 수 있습니다(예: `git checkout 9fe9a2b -- select_seat/big-reference`). figma/는 커밋 `2b59002`에 있습니다.
 
 - [A 기준 버전](https://ndog-bcat.github.io/megabox_a-b/select_seat/A/)
 - [B 수정용 버전](https://ndog-bcat.github.io/megabox_a-b/select_seat/B/)
 - [구현 범위·인수인계](AGENT_HANDOFF.md)
 
-수정할 파일은 A/, B/, A_big/, B_big/입니다. `python sync-site.py`를 실행하면 배포 파일이 저장소 루트의 docs/select_seat/에 반영됩니다. 다른 프로젝트의 배포 폴더는 건드리지 않습니다. JS/CSS를 고치면 각 index.html의 `?v=` 번호를 올려 캐시를 갱신하세요.
+수정할 파일은 docs/select_seat/의 A/, B/, A_big/, B_big/입니다. JS/CSS를 고치면 각 index.html의 `?v=` 번호를 올려 캐시를 갱신하세요.
 
-이 폴더에서 `node check-seat-flow.cjs`, `node check-adjacent.cjs`, `node check-zones.cjs`, `node check-big.cjs`로 동작 검사합니다.
+이 폴더 또는 저장소 루트에서 `node select_seat/check-seat-flow.cjs`, `node check-adjacent.cjs`, `node check-zones.cjs`, `node check-big.cjs`로 동작 검사합니다.
 
 저장소 루트에서 `python -m http.server 8000 --directory docs` 실행 후 `/select_seat/`로 접속할 수 있습니다.
 ### 큰 관 버전
@@ -23,7 +23,7 @@
 - A_big/B_big: 앱에 없는 우측 상단 새로고침 버튼 숨김, 예매 좌석의 듄 이벤트 이미지 제거(소형관과 같은 회색)
 - B_big: 미니맵 구역 격자선 제거, 좌석 번호 회색 하나로 통일, 통로는 색 없이 원래 배경
 - B_big 주소 옵션으로 비교: `?cols=all`(기본 바둑판) / `?cols=mid`(가운데 1열, 앞뒤 한 색) / `?cols=mid3`(정중앙 좌석 세로 3줄, `?cols=lines1`~`lines9`로 줄 수 조절) / `?cols=3-5`, `?cols=2,4`(구역 열 직접 지정, 1부터). `&label=999`로 좌석 번호 회색 조절(# 없이 hex, 기본 999).
-- B_big/zones.js, zones.css는 이제 B와 다른 대형관 전용 파일입니다. build-big.py는 이 두 파일을 덮어쓰지 않습니다.
+- B_big/zones.js, zones.css는 이제 B와 다른 대형관 전용 파일입니다.
 
-로컬 검사: `cd select_seat` 후 `node check-big.cjs`. 배포용 폴더 동기화: 저장소 루트에서 `python select_seat/sync-site.py`. 커밋·push·배포 확인은 사용자가 직접 진행합니다.
+로컬 검사: `node select_seat/check-big.cjs` (검사 스크립트는 docs/select_seat/를 읽습니다). 커밋·push·배포 확인은 사용자가 직접 진행합니다.
 

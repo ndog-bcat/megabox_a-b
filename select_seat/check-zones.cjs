@@ -1,5 +1,6 @@
+process.chdir(require('path').join(__dirname,'../docs/select_seat'));
 const fs=require('fs'),assert=require('assert');
-const {partitions,buildZones,zonePalette}=require('./B/zones.js');
+const {partitions,buildZones,zonePalette}=require(require('path').resolve('B/zones.js'));
 const html=fs.readFileSync('B/index.html','utf8');
 const seats=[...html.matchAll(/<button\b[^>]*class="seat-condition[^>]*>/g)].map(m=>{
  const a=Object.fromEntries([...m[0].matchAll(/([\w-]+)="([^"]*)"/g)].map(x=>[x[1],x[2]]));

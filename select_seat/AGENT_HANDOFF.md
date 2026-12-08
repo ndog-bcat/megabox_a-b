@@ -11,11 +11,11 @@
 - A는 기준, B는 향후 수정용. 이번 원본 동작 보완은 **A와 B 모두 동일 적용**하라는 명시적 요청이 있었습니다.
 - 저장소: https://github.com/ndog-bcat/megabox_a-b
 - Pages: main 브랜치의 /docs. A 주소는 https://ndog-bcat.github.io/megabox_a-b/select_seat/A/ , B는 /select_seat/B/ . 현재 배포 커밋 반영 여부는 응답으로 확인하세요.
-- select_seat/의 A/, B/, A_big/, B_big/이 편집 기준입니다. docs/select_seat/는 배포용 사본이므로 직접 고치지 마세요.
+- 2026-12-08부터 docs/select_seat/의 A/, B/, A_big/, B_big/이 유일한 편집 기준입니다(소스 사본과 sync-site.py 삭제). select_seat/에는 문서와 check-*.cjs만 있고, 검사 스크립트는 docs/select_seat/를 읽습니다.
 - 각 버전은 index.html, interactions.js, app.js, app.css, mobile.css, minimap.css, original.css 7개 실행 파일. B/B_big은 zones.js, zones.css를 추가로 가집니다.
 - 실제 로드되는 스크립트는 interactions.js?v=11(현재 기준, JS/CSS 수정 시 index.html의 ?v= 번호를 올리세요). app.js는 같은 내용의 호환 사본. 동시에 로드하지 마세요.
-- 수정 후 저장소 루트에서 python select_seat/sync-site.py로 docs/select_seat/(A, B, A_big, B_big, index.html)에 동기화. 커밋/푸시는 사용자가 직접 합니다.
-- build-big.py는 A/B와 big-reference/capture.json으로 A_big/B_big을 다시 만듭니다. 실행하면 A_big/B_big에 직접 한 수정은 덮어써집니다.
+- 커밋/푸시는 사용자가 요청할 때 합니다.
+- build-big.py, capture-big.cjs, big-reference/(capture.json)는 삭제했습니다. 대형관을 다시 만들어야 하면 커밋 9fe9a2b에서 복구하세요. figma/ 내보내기와 seat.html, 예전 /A /B 리다이렉트는 커밋 2b59002에 있습니다.
 
 ## 최신 동작
 
@@ -43,7 +43,7 @@
 
 ## 확보 자료
 
-- 소형관 원본 추출 자료(megabox-reference/, A/reference/, B/reference/)는 이 저장소에 포함되어 있지 않습니다. 대형관 자료는 big-reference/capture.json에 있습니다.
+- 소형관 원본 추출 자료(megabox-reference/, A/reference/, B/reference/)는 이 저장소에 포함되어 있지 않습니다. 대형관 원본 캡처(big-reference/capture.json)도 삭제했습니다(커밋 9fe9a2b에 있음).
 - 원본 인라인 JS는 참고 보관용이며 실행하지 않음. 외부 공통 JS 전체 본문 미수집.
 - 배포에는 실행 파일만 포함. raw capture와 SDK를 공개할 필요 없음.
 
@@ -90,7 +90,7 @@ Any minus click for a nonzero category while seats are selected uses the supplie
 Original 244px target height (safe area extra as needed): heading 78px, people/price row 54px, banner30px, gap20px, payment54px, bottom8px. Title16px/24px one line, subtitle12px/18px; source font and letter spacing retained. Radius20px. Selected-seat names remain aria-live but visually hidden so selection does not add an extra row or alter sheet height. Applies to both A/B. Decorative banner is still a replacement, not the original ad image.
 
 ## Repository organization
-All seat source files now live under select_seat/. Run node check-seat-flow.cjs from that folder. Run python select_seat/sync-site.py from the repository root to publish only this experiment to docs/select_seat/. Root docs/index.html is the multi-project hub. Public seat links use /megabox_a-b/select_seat/A/ and /select_seat/B/. Root GitHub Pages source remains main /docs. Other project folders may be added alongside select_seat/.
+(Superseded 2026-12-08: page files live only in docs/select_seat/; run node select_seat/check-*.cjs.) Root docs/index.html is the multi-project hub. Public seat links use /megabox_a-b/select_seat/A/ and /select_seat/B/. Root GitHub Pages source remains main /docs. Other project folders may be added alongside select_seat/.
 
 ## B fixed zone experiment (zone partition superseded by "Latest B grid change" below)
 A remains unchanged. B adds only zones.css/zones.js. Its moving rectangle is hidden. Seat position, size, selection rules and minimap show/hide timing are shared with A. Zones split at persistent physical aisle gaps (coordinate gap > 1.5 times seat pitch), then balance groups around 4 columns/rows instead of forcing exactly 16 seats or a thin leftover zone. Current layout: 5 column groups by 4 row groups, 20 zones. Muted cyan, blue, olive, orange and rose hues vary in lightness by row. Exact same zone membership/color maps to mini seats by seatuniqno, with independently measured coordinates; no moving viewport synchronization. Zone overlays are behind seats/dots, pointer-events:none, aria-hidden, and do not add controls. Original selected purple and disabled gray remain untouched.

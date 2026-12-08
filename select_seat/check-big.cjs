@@ -1,15 +1,13 @@
+process.chdir(require('path').join(__dirname,'../docs/select_seat'));
 const fs=require('fs'),vm=require('vm'),assert=require('assert');
-const captured=JSON.parse(fs.readFileSync('big-reference/capture.json','utf8'));
 const attrs=s=>Object.fromEntries([...s.matchAll(/([\w-]+)="([^"]*)"/g)].map(m=>[m[1],m[2]]));
 class El{constructor(a={}){this.a=a;this.style={};for(const [,k,v] of (a.style||'').matchAll(/([\w-]+):\s*([\d.]+)px/g))this.style[k]=v+'px';this.listeners={};this.open=false;const c=new Set((a.class||'').split(' '));this.classList={contains:x=>c.has(x),remove:(...xs)=>xs.forEach(x=>c.delete(x)),add:x=>c.add(x),toggle:(x,on)=>on?c.add(x):c.delete(x)};}getAttribute(k){return this.a[k]}setAttribute(k,v){this.a[k]=v}addEventListener(k,v){this.listeners[k]=v}showModal(){this.open=true}close(){this.open=false}getBoundingClientRect(){return{height:244}}}
 for(const version of ['A_big','B_big']){
  const html=fs.readFileSync(`${version}/index.html`,'utf8'),ids={};for(const m of html.matchAll(/id="([^"]+)"/g))ids[m[1]]=new El();
  const bs=[...html.matchAll(/<button\b[^>]*class="seat-condition[^>]*>/g)].map(m=>new El(attrs(m[0])));
- const original=[...captured.html.matchAll(/<button\b[^>]*class="seat-condition[^>]*>/g)].map(m=>attrs(m[0]));
  const dots=[...html.matchAll(/<div\b[^>]*seatuniqno="[^>]*>/g)].map(m=>new El(attrs(m[0])));
  assert.equal(bs.length,342);assert.equal(dots.length,342);assert.equal((html.match(/class="iconset exit /g)||[]).length,3);
  assert.equal(bs.filter(b=>b.a.class.includes('finish')).length,78);
- original.forEach((s,i)=>{for(const k of ['seatuniqno','rownm','seatno','seatclasscd'])assert.equal(bs[i].a[k],s[k]);assert.equal(bs[i].a.style,s.style.replace(/--seat-bg:\s*url\([^)]*\);?/,'').trim());});
  assert(!html.includes('--seat-bg'),'Dune event sold-seat image removed');
  assert(/<button id="reset"[^>]*visibility:hidden/.test(html),'Web-only refresh button hidden');
  for(const text of ['듄: 파트 3','상암월드컵경기장 DOLBY VISION+ATMOS','12.18(금) 13:40'])assert(html.includes(text));
@@ -24,12 +22,12 @@ for(const version of ['A_big','B_big']){
  click('A2');assert.deepEqual(names(),['A3','A4','A6']);click('A6');assert.deepEqual(names(),['A3','A4']);click('A4');assert.deepEqual(names(),[]);
  assert.equal(ids.mini_guide_line.style.width,'81.44px');assert.equal(ids.mini_guide_line.style.height,'67.8px');wrap.scrollLeft=90;wrap.scrollTop=60;wrap.listeners.scroll();assert.equal(ids.mini_guide_line.style.left,'30px');
  ids.reset.onclick();assert.equal(ids.price.textContent,'0원');assert(ids.complete.disabled);click('A1');assert.equal(alerts.pop(),'관람하실 인원을 먼저 선택해주세요.');assert(!ids.peopleDialog.open);
- const {buildZones}=require('./B_big/zones.js');const zones=buildZones(bs.map(b=>({x:parseFloat(b.style.left),y:parseFloat(b.style.top)})));assert.equal(zones.reduce((n,z)=>n+z.seats.length,0),342);assert(zones.length>20);
- console.log(`${version}: captured 342 seats/3 exits/78 sold; metadata, 5-person batches, single cancellation, reset, miniature marks/guide and ${zones.length} zones PASS`);
+ const {buildZones}=require(require('path').resolve('B_big/zones.js'));const zones=buildZones(bs.map(b=>({x:parseFloat(b.style.left),y:parseFloat(b.style.top)})));assert.equal(zones.reduce((n,z)=>n+z.seats.length,0),342);assert(zones.length>20);
+ console.log(`${version}: 342 seats/3 exits/78 sold; metadata, 5-person batches, single cancellation, reset, miniature marks/guide and ${zones.length} zones PASS`);
 }
 for(const name of ['interactions.js','app.js','app.css','mobile.css']){assert(fs.readFileSync(`A_big/${name}`).equals(fs.readFileSync(`A/${name}`)));assert(fs.readFileSync(`A_big/${name}`).equals(fs.readFileSync(`B_big/${name}`)));}
 {
- const {buildZones,segments,parseOptions,zonePalette,gridAxis,centerLines}=require('./B_big/zones.js');
+ const {buildZones,segments,parseOptions,zonePalette,gridAxis,centerLines}=require(require('path').resolve('B_big/zones.js'));
  const html=fs.readFileSync('B_big/index.html','utf8');
  const seats=[...html.matchAll(/<button\b[^>]*class="seat-condition[^>]*>/g)].map(m=>({x:+m[0].match(/left:\s*([\d.]+)/)[1],y:+m[0].match(/top:\s*([\d.]+)/)[1]}));
  const zones=buildZones(seats),px=gridAxis(seats,'x').pitch,py=gridAxis(seats,'y').pitch;

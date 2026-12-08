@@ -4,7 +4,7 @@
 
 | 과제 | 소스 | 배포 |
 | --- | --- | --- |
-| 메가박스 좌석 선택 UI | [select_seat](select_seat/) | [A/B 열기](https://ndog-bcat.github.io/megabox_a-b/select_seat/) |
+| 메가박스 좌석 선택 UI | [docs/select_seat](docs/select_seat/) (문서·검사: [select_seat](select_seat/)) | [A/B 열기](https://ndog-bcat.github.io/megabox_a-b/select_seat/) |
 
 GitHub Pages는 main 브랜치의 docs/를 사용합니다. 각 과제의 배포 파일은 docs/과제이름/에 넣고 docs/index.html에 링크를 추가하면 됩니다.
 
