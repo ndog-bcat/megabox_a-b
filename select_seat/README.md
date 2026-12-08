@@ -23,7 +23,6 @@
 - A_big/B_big: 앱에 없는 우측 상단 새로고침 버튼 숨김, 예매 좌석의 듄 이벤트 이미지 제거(소형관과 같은 회색)
 - B_big: 미니맵 구역 격자선 제거, 좌석 번호 회색 하나로 통일, 통로는 색 없이 원래 배경
 - B_big 주소 옵션으로 비교: `?cols=all`(기본 바둑판) / `?cols=mid`(가운데 1열, 앞뒤 한 색) / `?cols=mid3`(정중앙 좌석 세로 3줄, `?cols=lines1`~`lines9`로 줄 수 조절) / `?cols=3-5`, `?cols=2,4`(구역 열 직접 지정, 1부터). `&label=999`로 좌석 번호 회색 조절(# 없이 hex, 기본 999).
-- 피그마 비교용 SVG와 사용법: [figma/](figma/README.md) (웹 페이지에서 계산된 좌석 위치·색을 뽑아 만든 레이어 SVG)
 - B_big/zones.js, zones.css는 이제 B와 다른 대형관 전용 파일입니다. build-big.py는 이 두 파일을 덮어쓰지 않습니다.
 
 로컬 검사: `cd select_seat` 후 `node check-big.cjs`. 배포용 폴더 동기화: 저장소 루트에서 `python select_seat/sync-site.py`. 커밋·push·배포 확인은 사용자가 직접 진행합니다.
