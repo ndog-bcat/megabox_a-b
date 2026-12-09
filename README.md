@@ -8,4 +8,4 @@
 
 GitHub Pages는 main 브랜치의 docs/를 사용합니다. 각 과제의 배포 파일은 docs/과제이름/에 넣고 docs/index.html에 링크를 추가하면 됩니다.
 
-좌석 UI의 구현 범위는 [인수인계 문서](select_seat/AGENT_HANDOFF.md)를 확인하세요.
+좌석 UI 설명은 [select_seat/README.md](select_seat/README.md), 실험 기능을 AI에게 구현시킬 때는 [AI 구현 가이드](select_seat/EXPERIMENT_AI_GUIDE.md)를 보세요.

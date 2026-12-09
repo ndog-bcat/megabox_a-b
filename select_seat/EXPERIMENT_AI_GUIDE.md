@@ -53,7 +53,7 @@ T1에서 예매 상태로 바꿀 좌석 (소형관에 9, 10번이 있는 좌석 
 | `docs/select_seat/index.html` | 좌석 실험 첫 화면. A, B, A_big, B_big과 B_big 옵션 링크 | 실험 진행 페이지 링크를 여기에 추가 |
 | `docs/select_seat/<버전>/` | 실제 좌석 선택 화면. 버전마다 폴더 하나 (아래 표) | 예 |
 | `select_seat/check-*.cjs` | Node로 돌리는 동작 검사 스크립트 4개. `docs/select_seat/`를 읽음 | 기능을 바꾸면 같이 고침 |
-| `select_seat/README.md`, `select_seat/AGENT_HANDOFF.md` | 지금까지의 구현 내역과 결정 기록 | 기록 추가 |
+| `select_seat/README.md` | 사람이 읽는 설명서. 버전별 차이, 공통 동작 규칙, 실제와 다른 점, 변경 이력, 지운 파일 복구 커밋 | 변경 이력 추가 |
 | `select_seat/EXPERIMENT_AI_GUIDE.md` | 이 문서 | 예 |
 | `README.md` | 저장소 소개 | 거의 안 건드림 |
 
