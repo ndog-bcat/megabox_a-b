@@ -12,8 +12,8 @@
 - 저장소: https://github.com/ndog-bcat/megabox_a-b
 - Pages: main 브랜치의 /docs. A 주소는 https://ndog-bcat.github.io/megabox_a-b/select_seat/A/ , B는 /select_seat/B/ . 현재 배포 커밋 반영 여부는 응답으로 확인하세요.
 - 2026-12-08부터 docs/select_seat/의 A/, B/, A_big/, B_big/이 유일한 편집 기준입니다(소스 사본과 sync-site.py 삭제). select_seat/에는 문서와 check-*.cjs만 있고, 검사 스크립트는 docs/select_seat/를 읽습니다.
-- 각 버전은 index.html, interactions.js, app.js, app.css, mobile.css, minimap.css, original.css 7개 실행 파일. B/B_big은 zones.js, zones.css를 추가로 가집니다.
-- 실제 로드되는 스크립트는 interactions.js?v=11(현재 기준, JS/CSS 수정 시 index.html의 ?v= 번호를 올리세요). app.js는 같은 내용의 호환 사본. 동시에 로드하지 마세요.
+- 각 버전은 index.html, interactions.js, app.css, mobile.css, minimap.css, original.css 6개 실행 파일. B/B_big은 zones.js, zones.css를 추가로 가집니다.
+- 실제 로드되는 스크립트는 interactions.js?v=11(현재 기준, JS/CSS 수정 시 index.html의 ?v= 번호를 올리세요). 쓰지 않던 사본 app.js는 2026-12-09에 삭제했습니다(커밋 17c7d2a에 있음).
 - 커밋/푸시는 사용자가 요청할 때 합니다.
 - build-big.py, capture-big.cjs, big-reference/(capture.json)는 삭제했습니다. 대형관을 다시 만들어야 하면 커밋 9fe9a2b에서 복구하세요. figma/ 내보내기와 seat.html, 예전 /A /B 리다이렉트는 커밋 2b59002에 있습니다.
 

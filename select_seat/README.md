@@ -5,6 +5,7 @@
 - [A 기준 버전](https://ndog-bcat.github.io/megabox_a-b/select_seat/A/)
 - [B 수정용 버전](https://ndog-bcat.github.io/megabox_a-b/select_seat/B/)
 - [구현 범위·인수인계](AGENT_HANDOFF.md)
+- [A/B 실험 구현 가이드 (AI 작업 지시용)](EXPERIMENT_AI_GUIDE.md)
 
 수정할 파일은 docs/select_seat/의 A/, B/, A_big/, B_big/입니다. JS/CSS를 고치면 각 index.html의 `?v=` 번호를 올려 캐시를 갱신하세요.
 

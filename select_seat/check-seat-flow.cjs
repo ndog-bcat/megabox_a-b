@@ -41,7 +41,7 @@ for(const version of ['A','B']){
  assert(html.includes('mobile.css?v=10'));assert(!html.includes('border: 4px solid rgb(164, 164, 164)'));
  console.log(`${version}: 210 seats; pair / single / odd counts; native alert; cancel/confirm reset; four counters; zero disabled; minimap selection and scrolling PASS`);
 }
-for(const f of ['app.js','interactions.js','app.css','mobile.css','minimap.css','original.css'])assert(fs.readFileSync(`A/${f}`).equals(fs.readFileSync(`B/${f}`)),f);
+for(const f of ['interactions.js','app.css','mobile.css','minimap.css','original.css'])assert(fs.readFileSync(`A/${f}`).equals(fs.readFileSync(`B/${f}`)),f);
 assert(!fs.readFileSync('A/index.html','utf8').includes('zones.js'));
 assert(fs.readFileSync('B/index.html','utf8').includes('zones.js'));
 console.log('A/B selection behavior identical; B alone adds fixed zone assets.');

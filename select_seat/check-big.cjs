@@ -25,7 +25,7 @@ for(const version of ['A_big','B_big']){
  const {buildZones}=require(require('path').resolve('B_big/zones.js'));const zones=buildZones(bs.map(b=>({x:parseFloat(b.style.left),y:parseFloat(b.style.top)})));assert.equal(zones.reduce((n,z)=>n+z.seats.length,0),342);assert(zones.length>20);
  console.log(`${version}: 342 seats/3 exits/78 sold; metadata, 5-person batches, single cancellation, reset, miniature marks/guide and ${zones.length} zones PASS`);
 }
-for(const name of ['interactions.js','app.js','app.css','mobile.css']){assert(fs.readFileSync(`A_big/${name}`).equals(fs.readFileSync(`A/${name}`)));assert(fs.readFileSync(`A_big/${name}`).equals(fs.readFileSync(`B_big/${name}`)));}
+for(const name of ['interactions.js','app.css','mobile.css']){assert(fs.readFileSync(`A_big/${name}`).equals(fs.readFileSync(`A/${name}`)));assert(fs.readFileSync(`A_big/${name}`).equals(fs.readFileSync(`B_big/${name}`)));}
 {
  const {buildZones,segments,parseOptions,zonePalette,gridAxis,centerLines}=require(require('path').resolve('B_big/zones.js'));
  const html=fs.readFileSync('B_big/index.html','utf8');
