@@ -72,7 +72,7 @@
     return xs.map((x,i)=>({x,i,d:Math.abs(x-mid)})).sort((a,b)=>a.d-b.d||a.i-b.i).slice(0,n).map(o=>o.x).sort((a,b)=>a-b);
   }
   function zonePalette(row,column,options={mode:'checker'}){
-    const hue=[190,245,95,45,350][column%5];
+    const hue=[190,95,245,350,45][column%5];
     const colored=options.mode==='columns'?true:(row+column)%2===0;
     if(options.mode==='columns'&&!options.columns.includes(column))return null;
     return colored ? {

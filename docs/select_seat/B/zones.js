@@ -27,7 +27,7 @@
     }))).flat();
   }
   function zonePalette(row,column){
-    const colored=(row+column)%2===0,hue=[190,245,95,45,350][column%5];
+    const colored=(row+column)%2===0,hue=[190,95,245,350,45][column%5];
     return colored ? {
       // 진한 칸 (0.43 배경 위에서 붕 뜨지 않고 차분하게 읽히는 밝기)
       colored,
